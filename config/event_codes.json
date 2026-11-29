@@ -1,0 +1,21 @@
+{
+  "_note": "Maintenance fee event codes that change lapse status. EXP. and EXPX confirmed Nov 29, 2026 against MaintFeeEventsDesc_20261123.txt. PMFG ('Petition Related to Maintenance Fees Granted') is treated as reinstatement on purpose: a granted fee petition usually means the patent is back in force, and keeping a still-live patent off the site is the safer error. Any code not listed is 'other' and does not change status.",
+  "version": "0.2.0",
+  "codes": {
+    "EXP.": {
+      "role": "expire",
+      "description": "Patent Expired for Failure to Pay Maintenance Fees",
+      "confirmed": true
+    },
+    "EXPX": {
+      "role": "reinstate",
+      "description": "Patent Reinstated After Maintenance Fee Payment Confirmed",
+      "confirmed": true
+    },
+    "PMFG": {
+      "role": "reinstate",
+      "description": "Petition Related to Maintenance Fees Granted",
+      "confirmed": true
+    }
+  }
+}

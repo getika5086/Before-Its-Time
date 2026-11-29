@@ -1,0 +1,14 @@
+{
+  "_note": "v1 scope (BRD: Scope for v1, Plain-language mappings). CPC classes are subclass-level (4 characters).",
+  "version": "0.1.0",
+  "min_grant_year": 1990,
+  "classes": {
+    "H01M": "Energy and home",
+    "H02S": "Energy and home",
+    "H02J": "Energy and home",
+    "A61B": "Health and fitness",
+    "G06F": "Gadgets and computers",
+    "H04W": "Location and wireless",
+    "G01S": "Location and wireless"
+  }
+}

@@ -1,0 +1,13 @@
+patent_id	cpc_sequence	cpc_section	cpc_class	cpc_subclass	cpc_group	cpc_type
+5000001	0	H	H01	H01M	H01M10/052	inventional
+5000002	0	H	H01	H01M	H01M10/44	inventional
+5000003	0	G	G01	G01S	G01S19/13	inventional
+5000004	0	A	A61	A61B	A61B5/02	inventional
+4800005	0	H	H02	H02J	H02J7/00	inventional
+5000008	0	B	B65	B65D	B65D81/00	inventional
+5000009	0	B	B65	B65D	B65D85/00	inventional
+5000009	1	H	H01	H01M	H01M2/10	additional
+5000010	0	A	A61	A61B	A61B5/11	inventional
+5000010	1	G	G06	G06F	G06F1/16	additional
+5000012	0	G	G06	G06F	G06F3/01	additional
+5000013	0	H	H04	H04W	H04W4/02	inventional
