@@ -2,7 +2,7 @@
 
 **Lapsed Patents v1** · Nov 26, 2026 (revised Nov 28, 2026 after engineering review) · Author: @Gem · Status: Draft, revised after EM review
 
-> **Revision note:** Sections marked *(EM review)* were added or changed in the engineering review. The full list of changes and the reasons for them is in [Engineering review changes](#engineering-review-changes) at the end. A second revision the same day reshaped the website for a general audience; see [Website simplification changes](#website-simplification-changes).
+> **Revision note:** Sections marked *(EM review)* were added or changed in the engineering review. The full list of changes and the reasons for them is in [Engineering review changes](#engineering-review-changes) at the end. A second revision the same day reshaped the website for a general audience; see [Website simplification changes](#website-simplification-changes). A third revision on Nov 29, 2026 made v1 a **one-time build** with no scheduled refresh; see [One-time build changes](#one-time-build-changes).
 
 ## Executive summary
 
@@ -81,17 +81,17 @@ Four free public sources cover v1. The USPTO maintenance fee file is the backbon
 
 ## Automated pipeline — functional requirements
 
-The pipeline runs offline as a scheduled batch job and outputs a versioned dataset plus a static site build. Each stage writes its output to disk, so any stage can be re-run on its own.
+The pipeline runs **once**, offline, on a fixed snapshot of the source files taken before launch, and outputs the dataset plus a static site build. There is no scheduled refresh. Each stage writes its output to disk, so any stage can be re-run on its own while the build is being developed and tuned.
 
-**Flow:** P1 Ingest → P2 Filter → P3 Enrich → P4 Pre-screen → P5 Extract (LLM) → P6 Map to curves → P7 Compare → P8 Score → P9 Write (LLM) → P10 Gate → P11 Publish. Run-level release gates (R1–R4) sit between P10 and P11.
+**Flow:** P1 Ingest → P2 Filter → P3 Enrich → P4 Pre-screen → P5 Extract (LLM) → P6 Map to curves → P7 Compare → P8 Score → P9 Write (LLM) → P10 Gate → P11 Publish. Build-level release gates (R1, R4) sit between P10 and P11.
 
 Only the extract and write steps use an LLM to generate content; G3 and G7 also call an LLM as verifiers. Comparing against curves is plain code, and nothing reaches the site without passing every gate.
 
 | ID | Stage | Requirement |
 | --- | --- | --- |
-| P1 | Ingest | Download the latest maintenance fee file and store it with its checksum and download date. Select patents whose most recent event is expiry for non-payment, with no later reinstatement. *(EM review)* Because the file is cumulative, compute the diff against the previous run's snapshot (newly lapsed, newly reinstated) so later stages only process what changed. |
+| P1 | Ingest | Read the maintenance fee file in the source snapshot and record its checksum and file date. Select patents whose most recent event is expiry for non-payment, with no later reinstatement. The file is cumulative, so one file holds every event since 1981. |
 | P2 | Filter | Keep only patents in the in-scope CPC classes and grant years. |
-| P3 | Enrich | Fetch title, abstract, CPC class, assignee and citations (PatentsView), plus full description and claims (BigQuery). *(EM review)* Cache fetched text per patent with source and retrieval date; never re-fetch a patent already cached unless its source version changed. Apply the text quality check above. |
+| P3 | Enrich | Fetch title, abstract, CPC class, assignee and citations (PatentsView), plus full description and claims (BigQuery). *(EM review)* Cache fetched text per patent with source and retrieval date; never re-fetch a patent already cached. Apply the text quality check above. |
 | P4 | Pre-screen | Cheap keyword and embedding filter for constraint language ("cost-prohibitive", "power consumption", "battery life", "processing requirements"). Drop patents with no stated constraints. *(EM review)* Pre-screen recall is measured against the golden set; the target is that it drops no more than 10% of golden-set patents that do have stated constraints. |
 | P5 | Extract | An LLM pulls out a structured record: what the invention does, the problem it solves, and each stated constraint with its type, a verbatim quote and any number or unit given. *(EM review)* Uses a pinned model ID, temperature 0, schema-constrained structured output, and a versioned prompt. Patent text is treated as untrusted data, not instructions. Output is cached by (patent, text hash, model ID, prompt version). |
 | P6 | Map to curves | Each constraint is matched to a curve in a fixed **constraint registry** (for example battery $/kWh, PV $/W, compute cost) or marked "not checkable yet". *(EM review)* The LLM may only choose from the closed list of registry curve IDs (or "none"); the choice is then checked by G4. |
@@ -99,7 +99,7 @@ Only the extract and write steps use an LLM to generate content; G3 and G7 also 
 | P8 | Score | A **revival signal** from the share of checkable constraints that cleared their threshold, plus how much they moved. The formula is published. *(EM review)* "Cleared" is defined per curve in the registry (for example a 10x improvement in the curve's good direction), not one global number. The formula is versioned; a formula change re-scores every entry and is noted in the release changelog. |
 | P9 | Write | An LLM writes the obituary text using only fields from the record. No new facts allowed. *(EM review)* Pinned model, versioned prompt, output cached like P5. |
 | P10 | Gate | Run every quality gate (next section). Entries that fail are held out of the published set and logged with a reason. |
-| P11 | Publish | Write the dataset (JSON + CSV), build the static site, and deploy. Each release is tagged with the data version and run date. *(EM review)* Publish only runs if every run-level release gate (R1–R4) passes; otherwise the previous release stays live. |
+| P11 | Publish | Write the dataset (JSON + CSV), build the static site, and deploy. The release is tagged with the data version and the snapshot date. *(EM review)* Publish only runs if every build-level release gate (R1, R4) passes; otherwise nothing is published and the gate report says why. |
 
 The constraint registry is the long-term asset. Adding one curve automatically rechecks every entry that depends on it.
 
@@ -120,13 +120,14 @@ Each curve in the registry is a versioned file in the repository with these fiel
 
 Adding or changing a curve is a pull request that runs the golden-set evaluation (see [Testing](#testing-and-evaluation-em-review)).
 
-### Run model, state and cost control *(EM review)*
+### Run model, state and cost control *(EM review; revised Nov 29, 2026 for a one-time build)*
 
-- **Where it runs:** a scheduled CI job (for example GitHub Actions) triggers the run; LLM calls go through the provider's batch API to cut cost. Because batch jobs can take hours, the pipeline must be resumable: each stage checkpoints to storage and a re-trigger resumes from the last completed stage, not from the start.
-- **State:** a run manifest records, per patent, the last stage completed and the inputs that produced each output (text hash, model ID, prompt version, registry version). A stage only re-runs for a patent when one of its inputs changed. This is what makes monthly runs cheap: most patents are cache hits.
-- **Storage:** raw source files, cached text and LLM outputs live in low-cost object storage or release assets, not in the Git repository. Each release keeps a pointer to the exact source snapshot it used.
-- **Budget cap behavior:** patents are processed in a fixed priority order (newly lapsed first, then by pre-screen score). When the per-run LLM budget cap is reached, the run stops sending new LLM calls, finishes gating what is already processed, and carries the remainder to the next run. A run that hits the cap is not a failed run, and it never publishes a half-processed entry.
+- **Where it runs:** on the maintainer's machine, started by hand, against the source snapshot. No scheduled job. A full build can take hours, so the pipeline must be resumable: each stage checkpoints to disk and a restart resumes from the last completed stage, not from the start.
+- **State:** a run manifest records, per patent, the last stage completed and the inputs that produced each output (text hash, model ID, prompt version, registry version). A stage only re-runs for a patent when one of its inputs changed. This keeps re-runs cheap while rules and thresholds are being tuned before launch.
+- **Storage:** raw source files, cached text and LLM outputs live outside the Git repository (local disk, backed up to low-cost object storage or a release asset). The release records the checksum and file date of every source file it used.
+- **Budget cap behavior:** patents are processed in a fixed priority order (by pre-screen score). When the LLM budget cap is reached, the build stops sending new LLM calls and finishes gating what is already processed. Unprocessed patents are listed in the build report and are not published; a half-processed entry is never published.
 - **Cost estimate:** before M2, the data spike produces a funnel (lapsed → in scope → with text → past pre-screen) and a measured cost per 1,000 patents through P5–P10, so the budget cap is set from data rather than a guess.
+- **Source snapshot *(Nov 29, 2026)*:** `MaintFeeEvents_20261124.zip` (events up to Nov 23, 2026) and PatentsView `g_cpc_current` (file dated Feb 10, 2026). The site states the data date ("Patent data as of Nov 2026").
 
 ## Automated quality gates replacing manual review
 
@@ -139,7 +140,7 @@ No person checks individual entries before they publish, so every entry must pas
 | G3 Independent verification | Extraction is correct and not overstated | A second LLM pass re-reads the patent and accepts or rejects each constraint. *(EM review)* The verifier must be from a different model family than the extractor, so errors are less correlated, and it sees the patent text and the claimed constraint, not the extractor's reasoning. Rejection of any **scored** constraint fails the entry; a rejected unscored constraint is dropped from the record. |
 | G4 Curve fit | The constraint really matches the curve it's mapped to | Registry match must clear a similarity threshold, and units must agree. *(EM review)* Units are compared after conversion through a fixed unit table (for example Wh ↔ kWh); unknown units fail. |
 | G5 Numeric sanity | Comparisons are real | Code checks that curve data covers the baseline year and that the latest data point is no more than 3 years before the run date; no extrapolation. *(EM review: was "the current year", which would fail every entry because curves lag by one to two years.)* |
-| G6 Lapse status | Patent is still lapsed | Recheck the latest maintenance fee file on every run; reinstated patents are removed |
+| G6 Lapse status | Patent was still lapsed on the snapshot date | Checked against the snapshot's maintenance fee file; reinstated patents are excluded. The site shows the data date, since a patent can be reinstated after it |
 | G7 Writing faithfulness | The obituary adds no facts | A judge pass checks every claim in the text against the record fields. *(EM review)* Every number in the obituary must also match a record field exactly (checked by code, not only by the judge). |
 | G8 Claim language | No overclaiming | Banned phrases ("free to use", "will work", "guaranteed") cause a failure; the required disclaimer must be present. *(EM review)* The banned-phrase list is a versioned file; the disclaimer is inserted by the site template, not the LLM, and G8 checks it in the built page. |
 | G9 Confidence floor | Overall confidence is high enough | Publish only if combined confidence meets the threshold. *(EM review)* Combined confidence is computed from measurable signals (G3 agreement, G4 similarity scores, number of checkable constraints, text quality score), not from the LLM's own stated confidence, which is poorly calibrated. The formula and threshold are set on the golden set to hit a target precision (proposed: ≥ 95% of published entries correct on the held-out golden set). |
@@ -152,26 +153,24 @@ Thresholds for G3, G4, G9 and P4 cannot be set without labeled data, and prompt 
 - Split into a calibration half (to set thresholds) and a held-out half (to report precision and recall). The held-out half is never used for tuning.
 - This is the only manual labeling step. It is done once for calibration, with a small top-up when a new class or curve is added, not per published entry.
 
-### Run-level release gates *(EM review)*
+### Build-level release gates *(EM review; R2 and R3 removed Nov 29, 2026)*
 
-Per-entry gates can't catch a bad run (a prompt regression, a source format change). These checks run over the whole release before P11 and block publish if any fails; the previous release stays live and the run report says why.
+Per-entry gates can't catch a bad build (a prompt or rule regression, a damaged source file). These checks run over the whole release before P11 and block publish if any fails; the gate report says why.
 
 | Gate | Blocks publish when |
 | --- | --- |
-| R1 Golden-set regression | Precision on the held-out golden set falls below the target, or more than 5 points below the previous release |
-| R2 Pass-rate shift | The overall or any single gate's pass rate moves more than 15 points from the previous run (the original "sudden jump is a warning sign", made enforceable) |
-| R3 Churn | More than 10% of previously published entries would be removed or materially changed in one release |
-| R4 Source health | Any source file is missing, fails its checksum, or has a record count more than 10% off the previous snapshot |
+| R1 Golden-set precision | Precision on the held-out golden set falls below the target |
+| R4 Source health | Any source file is missing, fails its recorded checksum, or has more than 0.1% unparseable lines |
 
-Thresholds above are starting values to be tuned after the first two runs. An override requires a commit to the run config that names the gate and the reason, so it shows in the release log.
+R2 (pass-rate shift between runs) and R3 (churn between releases) were removed: both compared against a previous run, and there is only one. An override requires a commit to the build config that names the gate and the reason, so it shows in the release log.
 
-**After publishing *(EM review: revised)*:** each page has a "Report an issue" link that opens a pre-filled GitHub issue using a fixed template. On the next run:
+**After publishing *(EM review: revised)*:** each page has a "Report an issue" link that opens a pre-filled GitHub issue using a fixed template. There is no later data run, so reports are handled by the maintainer:
 
-- A report on a valid entry ID from the template moves that entry to **held** status. To prevent abuse, at most 10 entries (or 5% of the published set, whichever is lower) are auto-held per run from reports; any more, and the run report flags it for the maintainer instead of acting.
-- A held entry is re-run under stricter settings (G9 threshold raised, both verification models must accept every constraint). It returns only if it passes. **Report text is never fed to the LLM**: issue text is untrusted input and a prompt-injection path; it is shown to the maintainer, not the model.
 - The maintainer triages reports weekly and labels each one valid or invalid. This is post-publication triage, not pre-publication review, and it is the only way to measure the "valid reported errors" metric. *(Needs product sign-off: this is a small recurring manual step.)*
+- For a valid report, the maintainer sets the entry to **held** or **withdrawn** in a status file in the repository and rebuilds the site. This re-renders pages from the existing dataset; it does not pull new data or re-run the pipeline.
+- **Report text is never fed to the LLM**: issue text is untrusted input and a prompt-injection path; it is shown to the maintainer, not the model.
 
-**Monitoring without manual review:** each run publishes a gate report (pass rate per gate, reasons for failure, how much the two verification models agree, golden-set precision, release-gate results). Run failures and blocked releases alert the maintainer (for example a failed CI job notification or an issue opened automatically).
+**Monitoring without manual review:** the build publishes a gate report (pass rate per gate, reasons for failure, how much the two verification models agree, golden-set precision, release-gate results), linked from W7.
 
 ## Website requirements *(revised Nov 28, 2026: simplified for a general audience)*
 
@@ -223,26 +222,26 @@ The plain title, one-sentence description, "Held back by" line and "What's chang
 
 Each idea has a stable URL based on its patent number, plus share images (Open Graph) generated automatically for social posts. Share images use the public-layer title, readiness label and the one-line "what's changed".
 
-**Entry lifecycle and URL stability *(EM review)*:** researchers will cite entry URLs, so a URL must never 404 once published. Entries have a status of `published`, `held` (reported or failing a re-run) or `withdrawn` (reinstated, or failed permanently). Held and withdrawn entries keep their URL as a short tombstone page that states the status, the date and the reason, with no obituary text. Each release also keeps a permanent, versioned copy of every entry (for example `/v/<data-version>/<patent-number>`) so a citation can point at exactly what was read.
+**Entry lifecycle and URL stability *(EM review)*:** researchers will cite entry URLs, so a URL must never 404 once published. Entries have a status of `published`, `held` (reported, under review) or `withdrawn` (confirmed wrong, or found to be reinstated). Held and withdrawn entries keep their URL as a short tombstone page that states the status, the date and the reason, with no obituary text. With one data release there is one version of each entry; if an entry is corrected, the page shows the correction date.
 
 ## Data model and versioning *(EM review)*
 
 - **Schema:** the published record is defined by a JSON Schema in the repository. Minimum fields: patent number, title, CPC codes (primary and all), priority/filing, grant and lapse dates, status, constraints (type, verbatim quote, number and unit as stated, curve ID or "not checkable", baseline and latest values, change, cleared yes/no), revival signal, obituary text, gate results, and provenance (source snapshot IDs, model IDs, prompt versions, registry version, formula version).
-- **Versioning:** the dataset uses semantic versioning. A major version means a breaking schema change; a minor version means new entries or fields; a patch means corrections. Every release has a changelog listing entries added, changed and withdrawn.
+- **Versioning:** the launch dataset is version 1.0.0. Corrections after launch (entries held or withdrawn from reports) are patch versions (1.0.1, …) with a changelog line each. No new entries are added after launch in v1.
 - **Formats:** JSON is the canonical format; CSV is a flattened view (one row per entry, plus a separate constraints CSV) generated from it.
 
 ## Non-functional requirements
 
 - **Cost:** hosting under $5 a month, ideally free (GitHub Pages or Vercel). Each full pipeline run has an LLM budget cap set in config; when it's reached, the run behaves as described in [Run model](#run-model-state-and-cost-control-em-review).
-- **Reproducibility *(EM review: reworded)*:** every run logs the source file versions, model IDs, prompt versions, registry and formula versions, and gate thresholds. LLM output is not guaranteed to be identical between calls, so the guarantee is: **given the cached LLM outputs and source snapshots for a release, rebuilding the dataset and site gives the same published set.** Everything after P5 and P9 is deterministic.
+- **Reproducibility *(EM review: reworded)*:** the build logs the source file versions, model IDs, prompt versions, registry and formula versions, and gate thresholds. LLM output is not guaranteed to be identical between calls, so the guarantee is: **given the cached LLM outputs and source snapshots for a release, rebuilding the dataset and site gives the same published set.** Everything after P5 and P9 is deterministic.
 - **Model lifecycle *(EM review)*:** pinned model IDs will be retired by providers. Changing a model or prompt is a pull request that must pass the golden-set evaluation (R1) before it is used in a run, and the release changelog records it.
-- **Refresh:** re-run monthly. G6 (lapse status) and curve refreshes run on every run.
+- **Refresh *(revised Nov 29, 2026)*:** none. v1 is built once from the source snapshot and curve data downloaded before launch. Every public page shows the data date.
 - **Performance:** pages load in under 2 seconds on mobile; search works in the browser with 1,000+ entries. *(EM review)* Use a pre-built static search index rather than loading every entry's full text into the page; checked in CI with Lighthouse on a mid-range mobile profile.
 - **Plain language:** public-layer pages aim for a reading level a general adult reader finds easy (around US grade 8). No patent jargon, class codes, gate names or numeric scores in the public layer. Checked by a readability score in CI on generated text and template copy.
 - **Accessibility:** WCAG 2.1 AA; every chart has a text alternative. *(EM review)* Automated accessibility checks run in CI; they don't replace a manual keyboard and screen-reader pass before launch.
 - **Openness:** code under an MIT license and data under the license chosen in [Licensing](#licensing-em-review), in a public GitHub repository.
 - **Secrets:** API keys live only in local or CI environment variables and never appear in the repository or the site build. *(EM review)* Includes the BigQuery service account, scoped to read-only query access; the repository runs secret scanning.
-- **Rollback *(EM review)*:** every release is a tagged build; redeploying the previous tag restores the previous site and dataset in one command.
+- **Rollback *(EM review)*:** every site build is tagged; redeploying the previous tag restores the previous site in one command (for example if a correction rebuild goes wrong).
 
 ## Testing and evaluation *(EM review)*
 
@@ -280,14 +279,14 @@ At 90 days after launch, success means the published data is trustworthy first, 
 | A wrong entry goes viral | Damages the project's credibility | Gates G2/G3/G7 plus a calibrated confidence floor; reported entries auto-held; methodology page states the limits |
 | Readers treat "lapsed" as "free to build" | Legal exposure for readers | Disclaimer on every page; fixed "Before you build" checklist on every idea page; G8 bans overclaiming, including builder-facing phrases; related patents (continuations, other countries) flagged where known |
 | Plain-language summaries oversimplify | Readers take away a claim the record doesn't support | Summary lines are generated from record fields and pass G7 and G8; readiness labels map one-to-one to published score bands; the fine print and technical record are one click away |
-| Patent is reinstated after publishing | Entry becomes inaccurate | G6 rechecks lapse status on every run; entry becomes a tombstone, URL kept |
+| Patent is reinstated after the snapshot date | Entry becomes inaccurate | Pages show the data date; the disclaimer and "Before you build" checklist tell readers to check status; a reported reinstatement is withdrawn as a tombstone, URL kept |
 | Constraint stated in the patent isn't the real reason it lapsed | Misleading cause of death | Label it "stated constraint", never "reason it died"; most lapses are business decisions, and the copy says so |
-| A data source changes or disappears | Pipeline breaks | Fallback sources listed; source files cached for each release; R4 blocks publish on a bad source |
-| LLM costs balloon | Budget overrun | Cheap pre-screen (P4) before any LLM call; caching so unchanged patents cost nothing; batch API; per-run budget cap |
+| A source file is damaged or misread | Wrong or missing entries | Source files kept with checksums; R4 blocks publish on a bad source |
+| LLM costs balloon | Budget overrun | Cheap pre-screen (P4) before any LLM call; caching so re-runs during tuning cost nothing; batch API; budget cap |
 | Naming inventors or assignees | Unwanted attention for individuals | Show the names exactly as on the public record, with no commentary on them; obituary text never blames people |
-| Report link used to take down entries in bulk *(EM review)* | Good entries disappear | Per-run cap on auto-held entries; excess reports go to the maintainer |
+| Report link used to take down entries in bulk *(EM review)* | Good entries disappear | Reports never hold an entry automatically; the maintainer decides |
 | Prompt injection via patent text or issue text *(EM review)* | Model output is steered | Patent text passed as data with schema-constrained output and grounding gates; issue text never reaches the model |
-| Prompt or model change silently lowers quality *(EM review)* | Many wrong entries at once | Golden-set evaluation on every change; release gates R1–R3 |
+| Prompt or model change silently lowers quality *(EM review)* | Many wrong entries at once | Golden-set evaluation on every change; release gate R1 |
 | Curves mix price bases or units *(EM review)* | Wrong "then vs now" numbers | Registry records unit and price basis; G4 unit check; patent numbers never compared directly to adjusted curves |
 
 USPTO maintenance fee data carries a public domain mark. Patent text is a public government record.
@@ -298,9 +297,9 @@ Each phase ends with a gate; dates to be set after the engineering review.
 
 1. **Data spike.** Load the maintenance fee file, confirm event codes, count lapsed patents per in-scope class. *Exit: counts per class, the full text pulled for a sample of 100 patents, the funnel and cost-per-1,000 estimate, source licenses confirmed, and the golden set labeled (about 150 patents).* *(EM review: golden set, funnel and licensing moved here because M2 thresholds depend on them.)*
 2. **Pipeline MVP (P1–P8).** Run end to end on one class (batteries, H01M) with 2–3 registry curves, with caching, the run manifest and resumable stages. *Exit: records that pass G1–G6, and golden-set precision and recall reported for P4 and P5.*
-3. **Gates and writing (P9–P10).** Add G7–G9, release gates R1–R4 and the gate report. *Exit: pass rate, model-agreement and held-out golden-set precision published, with G9 threshold set from the calibration half.*
+3. **Gates and writing (P9–P10).** Add G7–G9, release gates R1 and R4 and the gate report. *Exit: pass rate, model-agreement and held-out golden-set precision published, with G9 threshold set from the calibration half.*
 4. **Website v1.** Public layer (W1–W5) and detail layer (W6–W7) built from the dataset, including tombstone pages and versioned entry URLs. *Exit: the site deploys from one command, redeploying the previous tag rolls it back, and 5 people from outside the project can explain what one idea page says and what to check before building, without help. The same test checks the readiness and area names: each reader sorts sample ideas by the labels alone and says what each label means. Any label that 2 or more readers misread is renamed and retested before M5.*
-5. **Expand and launch.** All in-scope classes, registry grown to about 8 curves, public launch alongside a Nanobits issue. *Exit: 100+ published entries, held-out precision at or above target, and one full monthly re-run completed with release gates passing.*
+5. **Expand and launch.** All in-scope classes, registry grown to about 8 curves, public launch alongside a Nanobits issue. *Exit: 100+ published entries, held-out precision at or above target, and release gates R1 and R4 passing on the final build.*
 
 ## Open questions for engineering review
 
@@ -360,3 +359,19 @@ Second revision, Nov 28, 2026, after reviewing the first website prototype: it r
 | 8 | Audience mix unclear | Target users reordered: curious readers and would-be builders first |
 | 9 | Scope said only "lapsed for non-payment" | Open question added on widening to all ended patents, with the engineering cost. *Decided Nov 29: not in v1.* |
 | 10 | Label names were untested guesses | Working names tested in the M4 reader test and locked before M5 *(decided Nov 29)* |
+
+## One-time build changes
+
+Third revision, Nov 29, 2026: v1 is built once, from the latest data available before launch, with no scheduled refresh.
+
+| # | Was | Now |
+| --- | --- | --- |
+| 1 | Monthly scheduled pipeline run | One build by hand from a fixed source snapshot (fee file of Nov 24, 2026; CPC table of Feb 10, 2026) |
+| 2 | P1 diffed each run against the previous one | P1 reads the snapshot once; no diff |
+| 3 | G6 rechecked lapse status every run | G6 checks once against the snapshot; pages show the data date |
+| 4 | Release gates R2 (pass-rate shift) and R3 (churn) compared runs | Removed; R1 and R4 kept |
+| 5 | Reports auto-held entries on the next run | The maintainer holds or withdraws entries by hand and rebuilds the site from the same data |
+| 6 | Semantic versioning across releases; versioned entry URLs | Dataset 1.0.0 at launch, patch versions for corrections only; one URL per entry |
+| 7 | Budget cap carried leftover patents to the next run | Leftover patents are listed and not published |
+| 8 | M5 exit needed one monthly re-run | M5 exit needs R1 and R4 passing on the final build |
+| 9 | Where AI may run was implicit | Confirmed: AI (P5, P9, G3, G7) runs only inside the one-time build. The website makes no AI calls. |

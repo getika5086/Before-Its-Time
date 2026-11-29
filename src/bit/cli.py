@@ -1,11 +1,22 @@
-"""Command line: `bit codes`, `bit spike`.
+"""Command line: `bit codes`, `bit spike`, `bit prescreen`, `bit sample`.
 
     bit codes MAINTFEE_FILE
         List every event code in the file with its count and configured role.
 
-    bit spike --maintfee FILE [--cpc FILE] [--previous RUN_DIR] [--data-dir data]
-        Run the M1 data spike: snapshot the source, find lapsed patents, apply
-        v1 scope, and write the funnel to data/runs/<run-id>/.
+    bit spike --maintfee FILE [--cpc FILE] [--data-dir data]
+        Run the M1 data spike: record source checksums, find lapsed patents,
+        apply v1 scope, and write the funnel to data/runs/<run-id>/.
+
+    bit prescreen --run RUN_DIR --abstracts g_patent_abstract.tsv.zip
+        Keyword pre-screen (P4) over the abstracts of every in-scope patent.
+
+    bit sample --run RUN_DIR --desc g_detail_desc_text_YYYY.zip [--desc ...]
+               [--titles g_patent.tsv.zip] [--abstracts g_patent_abstract.tsv.zip] [--n 100]
+        Draw the full-text sample, balanced across classes; check text quality
+        and pre-screen each description. Writes RUN_DIR/sample/.
+
+v1 is a one-time build from a fixed source snapshot (BRD: One-time build
+changes), so there is no download command and no diff between runs.
 """
 
 from __future__ import annotations
@@ -20,7 +31,7 @@ from .config import load_event_codes, load_scope
 from .cpc import load_cpc, open_cpc
 from .funnel import build_funnel, code_table, funnel_dict, funnel_markdown
 from .maintfee import ParseStats, find_lapsed, iter_events, open_text
-from .snapshot import diff_lapsed, read_lapsed, record_snapshot, write_lapsed
+from .snapshot import record_snapshot, write_lapsed
 
 
 def cmd_codes(args: argparse.Namespace) -> int:
@@ -61,13 +72,6 @@ def cmd_spike(args: argparse.Namespace) -> int:
     report["run_id"] = run_id
     report["sources"] = [s.__dict__ for s in snaps]
 
-    if args.previous:
-        diff = diff_lapsed(read_lapsed(Path(args.previous) / "lapsed.csv"), lapsed)
-        report["diff"] = {"previous": args.previous, "newly_lapsed": len(diff.newly_lapsed),
-                          "no_longer_lapsed": len(diff.no_longer_lapsed), "unchanged": diff.unchanged}
-        (run_dir / "newly_lapsed.txt").write_text("\n".join(diff.newly_lapsed) + "\n")
-        (run_dir / "no_longer_lapsed.txt").write_text("\n".join(diff.no_longer_lapsed) + "\n")
-
     if funnel.in_scope:
         lines = ["patent,primary_class,primary_is_inventive,matched_classes"]
         for pid, r in sorted(funnel.in_scope.items()):
@@ -82,34 +86,35 @@ def cmd_spike(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_download(args: argparse.Namespace) -> int:
-    from . import download as dl
+def cmd_prescreen(args: argparse.Namespace) -> int:
+    from .prescreen import load_prescreen
+    from .sample import run_prescreen_abstracts
 
-    key = dl.api_key()
-    spec = dl.PRODUCTS[args.source]
-    files = dl.list_files(spec["product"], key)
-    if args.list:
-        for f in sorted(files, key=lambda f: (f.released, f.name)):
-            size = f"{f.size / 1e6:,.0f} MB" if f.size else "size unknown"
-            print(f"{f.released:<12} {size:>12}  {f.name}")
-        return 0
-    f = dl.pick(files, spec["match"])
-    size = f"{f.size / 1e6:,.0f} MB" if f.size else "size unknown"
-    print(f"Downloading {f.name} ({size}, released {f.released or 'unknown'})")
-    path = dl.download(f, Path(args.dest), key)
-    print(f"Saved to {path}")
+    summary = run_prescreen_abstracts(Path(args.run), Path(args.abstracts), load_scope(), load_prescreen())
+    print(f"In scope: {summary['in_scope']:,} · with abstract: {summary['with_abstract']:,} · "
+          f"passed: {summary['passed']:,} ({summary['pass_rate']:.1%})")
+    for cls, c in summary["by_class"].items():
+        print(f"  {cls}: {c.get('passed', 0):,} of {c['total']:,}")
+    print("By constraint type:", ", ".join(f"{t} {n:,}" for t, n in summary["by_type"].items()))
+    return 0
+
+
+def cmd_sample(args: argparse.Namespace) -> int:
+    from .prescreen import load_prescreen
+    from .sample import draw_sample, sample_summary
+
+    rows = draw_sample(Path(args.run), [Path(d) for d in args.desc],
+                       Path(args.titles) if args.titles else None,
+                       Path(args.abstracts) if args.abstracts else None,
+                       load_scope(), load_prescreen(), n=args.n, seed=args.seed)
+    print(sample_summary(rows))
+    print(f"Written to {Path(args.run) / 'sample'}")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="bit", description="Before Its Time pipeline")
     sub = ap.add_subparsers(dest="cmd", required=True)
-
-    d = sub.add_parser("download", help="download a source file from the USPTO Open Data Portal")
-    d.add_argument("source", choices=["maintfee", "cpc"])
-    d.add_argument("--list", action="store_true", help="list available files instead of downloading")
-    d.add_argument("--dest", default="data/raw")
-    d.set_defaults(func=cmd_download)
 
     c = sub.add_parser("codes", help="count event codes in a maintenance fee file")
     c.add_argument("file")
@@ -118,10 +123,23 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("spike", help="run the M1 data spike funnel")
     s.add_argument("--maintfee", required=True, help="maintenance fee events file (.txt or .zip)")
     s.add_argument("--cpc", help="PatentsView g_cpc_current table (.tsv or .zip)")
-    s.add_argument("--previous", help="previous run directory, for the lapse diff")
     s.add_argument("--data-dir", default="data")
     s.add_argument("--run-id")
     s.set_defaults(func=cmd_spike)
+
+    pr = sub.add_parser("prescreen", help="keyword pre-screen over in-scope abstracts")
+    pr.add_argument("--run", required=True, help="spike run directory (has in_scope.csv)")
+    pr.add_argument("--abstracts", required=True, help="g_patent_abstract table (.tsv or .zip)")
+    pr.set_defaults(func=cmd_prescreen)
+
+    sa = sub.add_parser("sample", help="draw the full-text sample and check it")
+    sa.add_argument("--run", required=True)
+    sa.add_argument("--desc", required=True, action="append", help="g_detail_desc_text_YYYY (repeatable)")
+    sa.add_argument("--titles", help="g_patent table, for titles")
+    sa.add_argument("--abstracts", help="g_patent_abstract table, to compare abstract vs description")
+    sa.add_argument("--n", type=int, default=100)
+    sa.add_argument("--seed", type=int, default=1)
+    sa.set_defaults(func=cmd_sample)
 
     args = ap.parse_args(argv)
     return args.func(args)

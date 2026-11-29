@@ -1,0 +1,57 @@
+{
+  "_note": "P4 keyword pre-screen. A sentence counts as a hit when it matches one of a type's patterns. Patterns are case-insensitive Python regexes, matched within one sentence. Tune against the golden set: the target is that P4 drops no more than 10% of golden-set patents that do state a constraint (BRD P4). Types match the BRD's 'Constraint types tracked'. v0.2.0 (Nov 29, 2026): size_weight, connectivity and compute tightened after the 100-patent sample, where loose phrases like 'relatively large' and 'too large' (delays, currents) were mostly noise.",
+  "version": "0.2.0",
+  "types": {
+    "cost": [
+      "\\b(prohibitive(ly)?|too|very|extremely|relatively|excessively) (high[- ]cost|costly|expensive)\\b",
+      "\\bcost[- ]prohibitive\\b",
+      "\\bhigh (cost|price)s? (of|for|associated with)\\b",
+      "\\b(cost|price)s?( of [^.]{1,60}?)? (is|are|remains?|has been) (too )?(high|prohibitive|a (major |significant )?(barrier|obstacle|limitation|drawback))\\b",
+      "\\b(not|un)(economical|affordable)\\b",
+      "\\b(expensive|costly) (components?|parts?|materials?|sensors?|batter(y|ies)|hardware)\\b"
+    ],
+    "energy": [
+      "\\b(short|limited|poor|insufficient) battery (life|capacity|lifetime)\\b",
+      "\\bbattery (life|capacity|lifetime) (is|are|remains?) (short|limited|insufficient|a (major |significant )?(limitation|drawback|problem))\\b",
+      "\\b(high|excessive|large|significant) (power|energy|current) (consumption|draw|requirements?|usage)\\b",
+      "\\b(drain|deplete)s? (the )?batter(y|ies)\\b",
+      "\\b(frequent|constant) (recharging|battery replacement)\\b",
+      "\\b(low|limited|insufficient) energy density\\b"
+    ],
+    "compute": [
+      "\\b(insufficient|limited|inadequate) (processing|computing|computational) (power|capacity|capability|resources)\\b",
+      "\\b(is|are|was|were|being|be) (too |very |extremely |prohibitively )?(computationally|processing)[- ](intensive|expensive|prohibitive|demanding)\\b",
+      "\\breal[- ]time (processing|operation) (is|was) (not|im)(possible|practical|feasible)\\b",
+      "\\b(too|very) slow (to|for) (be )?(practical|real[- ]time|commercial|portable|consumer)\\b"
+    ],
+    "storage": [
+      "\\b(limited|insufficient|small) (memory|storage)( capacity)?\\b",
+      "\\b(memory|storage) (is|are|remains?) (limited|expensive|costly|a (major |significant )?(limitation|constraint))\\b",
+      "\\b(large|significant|excessive) (amounts? of )?(memory|storage)( (is|are))? required\\b"
+    ],
+    "size_weight": [
+      "\\b(too|excessively|undesirably|prohibitively) (large|bulky|heavy|big) (to be (carried|worn|portable|practical|used)|to (carry|wear|fit|be practical)|for (portable|handheld|wearable|consumer|practical|everyday) )",
+      "\\b(bulk|size|weight) (is|are|remains?|has been) (a (major |significant )?(limitation|drawback|problem|obstacle)|prohibitive)\\b",
+      "\\bbulky and (heavy|expensive|costly)\\b",
+      "\\b(not|in)sufficiently (small|compact|light|portable)\\b"
+    ],
+    "connectivity": [
+      "\\b(limited|insufficient|low|narrow) (bandwidth|transmission rates?)\\b(?![^.]*\\b(alternative|instead)\\b)",
+      "\\b(bandwidth|data rates?) (is|are|remains?|was|were) (limited|insufficient|too low|a (major |significant )?limitation)\\b",
+      "\\b(limited|insufficient|short) (wireless|radio|communication|transmission) range\\b"
+    ],
+    "general_limit": [
+      "\\b(not (yet )?|im)(practical|feasible|viable)\\b",
+      "\\b(current|existing|present|available|conventional) (technology|technologies|devices|systems) (is|are|do not|cannot|can not)\\b[^.]{0,80}\\b(insufficient|inadequate|limited|unable|too)\\b",
+      "\\buntil (such time as|technology|costs?|prices?)\\b"
+    ]
+  },
+  "scored_types": [
+    "cost",
+    "energy",
+    "compute",
+    "storage",
+    "size_weight",
+    "connectivity"
+  ]
+}

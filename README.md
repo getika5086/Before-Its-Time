@@ -9,10 +9,10 @@ Milestone 1 (data spike), first part: P1 ingest and P2 scope filter, with the fu
 | Module | BRD stage |
 | --- | --- |
 | `src/bit/maintfee.py` | P1: parse the maintenance fee file, find patents that lapsed and were not reinstated |
-| `src/bit/snapshot.py` | P1/R4: source checksums, lapse diff against the previous run |
+| `src/bit/snapshot.py` | P1/R4: source checksums and the lapsed-patent list |
 | `src/bit/cpc.py` | P2: CPC scope (any code in scope; primary = first inventive code) |
 | `src/bit/funnel.py` | M1 funnel: counts per step, per class and per area |
-| `config/event_codes.json` | Which event codes mean expiry and reinstatement (**unconfirmed** until checked against the USPTO data dictionary) |
+| `config/event_codes.json` | Which event codes mean expiry and reinstatement (confirmed against the code list in the fee zip) |
 | `config/scope.json` | v1 classes, minimum grant year, public area labels |
 
 ## Setup
@@ -23,32 +23,24 @@ python3 -m venv .venv
 .venv/bin/pytest
 ```
 
-## Getting an ODP API key
+## Source snapshot
 
-Both sources are on the USPTO Open Data Portal (ODP), which has required a USPTO.gov account since June 18, 2026. PatentsView bulk tables moved there in March 2026.
+v1 is built once from a fixed snapshot (BRD: One-time build changes). Download these by hand from the USPTO Open Data Portal (needs a free USPTO.gov account) into `data/raw/`:
 
-1. Create a USPTO.gov account at account.uspto.gov and set up multi-factor authentication.
-2. Complete the ODP registration at data.uspto.gov/support/universal-registration.
-3. Get an API key at data.uspto.gov/apikey.
-4. Put it in a `.env` file in this folder (git-ignored): `USPTO_API_KEY=...`
+- `MaintFeeEvents_20261124.zip` from [maintenance fee events (ptmnfee2)](https://data.uspto.gov/bulkdata/datasets/ptmnfee2). Each file is cumulative, so only the newest is needed.
+- `g_cpc_current.tsv.zip` from [PatentsView granted-patent tables (pvgpatdis)](https://data.uspto.gov/bulkdata/datasets/pvgpatdis)
 
 ## Running the spike
 
 ```bash
-.venv/bin/bit download maintfee --list
-.venv/bin/bit download maintfee
-.venv/bin/bit download cpc
-.venv/bin/bit codes data/raw/<maintfee file>
-.venv/bin/bit spike --maintfee data/raw/<maintfee file> --cpc data/raw/<g_cpc_current file>
+.venv/bin/bit codes data/raw/MaintFeeEvents_20261124.zip
+.venv/bin/bit spike --maintfee data/raw/MaintFeeEvents_20261124.zip --cpc data/raw/g_cpc_current.tsv
 ```
 
-Sources: [maintenance fee events (ptmnfee2)](https://data.uspto.gov/bulkdata/datasets/ptmnfee2) and [PatentsView granted-patent tables (pvgpatdis)](https://data.uspto.gov/bulkdata/datasets/pvgpatdis). You can also download them by hand from those pages into `data/raw/`.
-
-Output goes to `data/runs/<run-id>/`: `funnel.md`, `funnel.json`, `lapsed.csv`, `in_scope.csv`. Pass `--previous data/runs/<old-run-id>` to get the newly lapsed and reinstated lists.
+Output goes to `data/runs/<run-id>/`: `funnel.md`, `funnel.json`, `lapsed.csv`, `in_scope.csv`. Takes about 4 minutes.
 
 ## Next in M1
 
-- Confirm event codes from `bit codes` output against the data dictionary
 - Pull full text for a 100-patent sample (P3), with the text-quality check
 - Label the golden set (about 150 patents)
 - Cost per 1,000 patents through P5–P10

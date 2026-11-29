@@ -9,7 +9,7 @@ from bit.config import load_event_codes, load_scope
 from bit.cpc import CpcCode, classify, load_cpc
 from bit.funnel import build_funnel, funnel_dict
 from bit.maintfee import LapsedPatent, ParseStats, find_lapsed, iter_events
-from bit.snapshot import diff_lapsed, read_lapsed, record_snapshot, verify_snapshot, write_lapsed
+from bit.snapshot import read_lapsed, record_snapshot, verify_snapshot, write_lapsed
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -100,13 +100,6 @@ def _lp(pid):
     return LapsedPatent(pid, "x", d, d, d, "large")
 
 
-def test_diff_lapsed():
-    diff = diff_lapsed({"1": _lp("1"), "2": _lp("2")}, {"2": _lp("2"), "3": _lp("3")})
-    assert diff.newly_lapsed == ["3"]
-    assert diff.no_longer_lapsed == ["1"]
-    assert diff.unchanged == 1
-
-
 def test_lapsed_csv_round_trip(tmp_path):
     src = {"5000001": _lp("5000001"), "D400006": _lp("D400006")}
     write_lapsed(src, tmp_path / "l.csv")
@@ -134,10 +127,6 @@ def test_cli_spike_end_to_end(tmp_path, capsys):
     assert len(report["sources"]) == 2
     assert (run / "in_scope.csv").read_text().count("\n") == 6  # header + 5
 
-    # second run against the first: nothing changed
-    assert main(args + ["--run-id", "r2", "--previous", str(run)]) == 0
-    diff = json.loads((data / "runs" / "r2" / "funnel.json").read_text())["diff"]
-    assert diff == {"previous": str(run), "newly_lapsed": 0, "no_longer_lapsed": 0, "unchanged": 9}
     assert "Unconfirmed status codes in use" not in capsys.readouterr().out
 
 

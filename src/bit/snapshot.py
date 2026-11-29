@@ -1,4 +1,4 @@
-"""Source snapshots and run diffs (BRD P1, R4).
+"""Source snapshots and the lapsed-patent list (BRD P1, R4).
 
 A snapshot records a source file's checksum, size, line count and the date it
 was added, so a release can point at exactly what it used. The raw file stays
@@ -85,22 +85,6 @@ def read_lapsed(path: Path) -> dict[str, LapsedPatent]:
                 entity=row["entity"],
             )
     return out
-
-
-@dataclass(frozen=True)
-class LapseDiff:
-    newly_lapsed: list[str]
-    no_longer_lapsed: list[str]  # reinstated, or dropped from the file
-    unchanged: int
-
-
-def diff_lapsed(previous: dict[str, LapsedPatent], current: dict[str, LapsedPatent]) -> LapseDiff:
-    prev, cur = set(previous), set(current)
-    return LapseDiff(
-        newly_lapsed=sorted(cur - prev, key=_sort_key),
-        no_longer_lapsed=sorted(prev - cur, key=_sort_key),
-        unchanged=len(prev & cur),
-    )
 
 
 def _sort_key(pid: str) -> tuple[str, int]:
