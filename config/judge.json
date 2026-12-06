@@ -1,0 +1,11 @@
+{
+  "_note": "Local-model judge (replaces the paid P5 extract; BRD revised Nov 29, 2026). Runs on the maintainer's Mac through Ollama; nothing leaves the machine and nothing is billed. The model is pinned by digest: if Ollama's copy changes, the run stops instead of silently mixing versions. Each flagged sentence is judged on its own, with the patent title as context.",
+  "ollama_url": "http://localhost:11434",
+  "model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "prompt_version": "judge-v2",
+  "temperature": 0,
+  "seed": 1,
+  "max_sentences_per_patent": 8,
+  "timeout_seconds": 120
+}

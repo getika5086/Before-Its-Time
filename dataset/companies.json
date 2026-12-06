@@ -1,0 +1,3637 @@
+{
+ "window": [
+  1990,
+  2013
+ ],
+ "patent_range": [
+  4890335,
+  8621661
+ ],
+ "patents": 3731327,
+ "let_go": 2024128,
+ "by_owner_kind": {
+  "company": {
+   "patents": 3256935,
+   "let_go": 1690076
+  },
+  "inventors": {
+   "patents": 419848,
+   "let_go": 293242
+  },
+  "person": {
+   "patents": 26397,
+   "let_go": 18644
+  },
+  "government": {
+   "patents": 28147,
+   "let_go": 22166
+  }
+ },
+ "stages": {
+  "3\u00bd-year": 523760,
+  "7\u00bd-year": 730348,
+  "11\u00bd-year": 770020
+ },
+ "top": [
+  {
+   "name": "IBM",
+   "full_name": "International Business Machines Corporation",
+   "patents": 75108,
+   "let_go": 52763,
+   "share": 0.7024950737604516,
+   "stages": {
+    "3\u00bd-year": 21228,
+    "7\u00bd-year": 21113,
+    "11\u00bd-year": 10422
+   }
+  },
+  {
+   "name": "Canon",
+   "full_name": "CANON KABUSHIKI KAISHA",
+   "patents": 44979,
+   "let_go": 27730,
+   "share": 0.6165099268547545,
+   "stages": {
+    "3\u00bd-year": 2303,
+    "7\u00bd-year": 13886,
+    "11\u00bd-year": 11541
+   }
+  },
+  {
+   "name": "Samsung",
+   "full_name": "SAMSUNG DISPLAY CO., LTD.",
+   "patents": 52654,
+   "let_go": 26675,
+   "share": 0.5066091844874083,
+   "stages": {
+    "3\u00bd-year": 5847,
+    "7\u00bd-year": 9761,
+    "11\u00bd-year": 11067
+   }
+  },
+  {
+   "name": "Sony",
+   "full_name": "SONY GROUP CORPORATION",
+   "patents": 32081,
+   "let_go": 21924,
+   "share": 0.6833951560113463,
+   "stages": {
+    "3\u00bd-year": 7178,
+    "7\u00bd-year": 7052,
+    "11\u00bd-year": 7694
+   }
+  },
+  {
+   "name": "Fujitsu",
+   "full_name": "Fujitsu Limited",
+   "patents": 37134,
+   "let_go": 21681,
+   "share": 0.5838584585555017,
+   "stages": {
+    "3\u00bd-year": 2984,
+    "7\u00bd-year": 8012,
+    "11\u00bd-year": 10685
+   }
+  },
+  {
+   "name": "Toshiba",
+   "full_name": "Kabushiki Kaisha Toshiba",
+   "patents": 33198,
+   "let_go": 19567,
+   "share": 0.5894029760828966,
+   "stages": {
+    "3\u00bd-year": 4613,
+    "7\u00bd-year": 7211,
+    "11\u00bd-year": 7743
+   }
+  },
+  {
+   "name": "Hitachi",
+   "full_name": "HITACHI, LTD.",
+   "patents": 29774,
+   "let_go": 18709,
+   "share": 0.6283670316383422,
+   "stages": {
+    "3\u00bd-year": 2898,
+    "7\u00bd-year": 7710,
+    "11\u00bd-year": 8101
+   }
+  },
+  {
+   "name": "Sumitomo Electric Industries",
+   "full_name": "SUMITOMO ELECTRIC INDUSTRIES, LTD.",
+   "patents": 26653,
+   "let_go": 14435,
+   "share": 0.5415900649082654,
+   "stages": {
+    "3\u00bd-year": 1751,
+    "7\u00bd-year": 5629,
+    "11\u00bd-year": 7055
+   }
+  },
+  {
+   "name": "NEC",
+   "full_name": "NEC CORPORATION",
+   "patents": 23197,
+   "let_go": 14157,
+   "share": 0.6102944346251671,
+   "stages": {
+    "3\u00bd-year": 2885,
+    "7\u00bd-year": 5488,
+    "11\u00bd-year": 5784
+   }
+  },
+  {
+   "name": "Mitsubishi Electric",
+   "full_name": "MITSUBISHI ELECTRIC CORPORATION",
+   "patents": 23669,
+   "let_go": 13225,
+   "share": 0.5587477290971312,
+   "stages": {
+    "3\u00bd-year": 2548,
+    "7\u00bd-year": 5276,
+    "11\u00bd-year": 5401
+   }
+  },
+  {
+   "name": "Intel",
+   "full_name": "Intel Corporation",
+   "patents": 23216,
+   "let_go": 12984,
+   "share": 0.5592694693314956,
+   "stages": {
+    "3\u00bd-year": 1182,
+    "7\u00bd-year": 4279,
+    "11\u00bd-year": 7523
+   }
+  },
+  {
+   "name": "Microsoft",
+   "full_name": "Microsoft Corporation",
+   "patents": 22875,
+   "let_go": 12931,
+   "share": 0.5652896174863388,
+   "stages": {
+    "3\u00bd-year": 1180,
+    "7\u00bd-year": 3247,
+    "11\u00bd-year": 8504
+   }
+  },
+  {
+   "name": "HP",
+   "full_name": "Hewlett-Packard Development Company, L.P.",
+   "patents": 24828,
+   "let_go": 12226,
+   "share": 0.49242790397937813,
+   "stages": {
+    "3\u00bd-year": 1364,
+    "7\u00bd-year": 4147,
+    "11\u00bd-year": 6715
+   }
+  },
+  {
+   "name": "General Electric",
+   "full_name": "General Electric Company",
+   "patents": 24328,
+   "let_go": 11114,
+   "share": 0.45683985531075305,
+   "stages": {
+    "3\u00bd-year": 3244,
+    "7\u00bd-year": 3944,
+    "11\u00bd-year": 3926
+   }
+  },
+  {
+   "name": "Philips",
+   "full_name": "KONINKLIJKE PHILIPS ELECTRONICS NV",
+   "patents": 16809,
+   "let_go": 11085,
+   "share": 0.65946814206675,
+   "stages": {
+    "3\u00bd-year": 4316,
+    "7\u00bd-year": 3914,
+    "11\u00bd-year": 2855
+   }
+  },
+  {
+   "name": "Kodak",
+   "full_name": "EASTMAN KODAK COMPANY",
+   "patents": 16301,
+   "let_go": 10139,
+   "share": 0.6219863812036072,
+   "stages": {
+    "3\u00bd-year": 1184,
+    "7\u00bd-year": 4826,
+    "11\u00bd-year": 4129
+   }
+  },
+  {
+   "name": "Siemens",
+   "full_name": "Siemens Aktiengesellschaft",
+   "patents": 16026,
+   "let_go": 9688,
+   "share": 0.6045176588044427,
+   "stages": {
+    "3\u00bd-year": 2762,
+    "7\u00bd-year": 3488,
+    "11\u00bd-year": 3438
+   }
+  },
+  {
+   "name": "Seiko Epson",
+   "full_name": "SEIKO EPSON CORPORATION",
+   "patents": 16616,
+   "let_go": 9527,
+   "share": 0.5733630235917189,
+   "stages": {
+    "3\u00bd-year": 1002,
+    "7\u00bd-year": 2843,
+    "11\u00bd-year": 5682
+   }
+  },
+  {
+   "name": "Honda Motor",
+   "full_name": "HONDA MOTOR CO., LTD.",
+   "patents": 13502,
+   "let_go": 8815,
+   "share": 0.6528662420382165,
+   "stages": {
+    "3\u00bd-year": 1497,
+    "7\u00bd-year": 3013,
+    "11\u00bd-year": 4305
+   }
+  },
+  {
+   "name": "Ricoh",
+   "full_name": "RICOH COMPANY, LTD.",
+   "patents": 14380,
+   "let_go": 8637,
+   "share": 0.6006258692628651,
+   "stages": {
+    "3\u00bd-year": 1216,
+    "7\u00bd-year": 3472,
+    "11\u00bd-year": 3949
+   }
+  },
+  {
+   "name": "Bosch",
+   "full_name": "Robert Bosch GmbH",
+   "patents": 12524,
+   "let_go": 8306,
+   "share": 0.6632066432449697,
+   "stages": {
+    "3\u00bd-year": 2222,
+    "7\u00bd-year": 2924,
+    "11\u00bd-year": 3160
+   }
+  },
+  {
+   "name": "General Motors",
+   "full_name": "General Motors LLC",
+   "patents": 12532,
+   "let_go": 8135,
+   "share": 0.6491382061921481,
+   "stages": {
+    "3\u00bd-year": 1202,
+    "7\u00bd-year": 3508,
+    "11\u00bd-year": 3425
+   }
+  },
+  {
+   "name": "LG Electronics",
+   "full_name": "LG ELECTRONICS INC.",
+   "patents": 12467,
+   "let_go": 7792,
+   "share": 0.6250100264698805,
+   "stages": {
+    "3\u00bd-year": 797,
+    "7\u00bd-year": 2970,
+    "11\u00bd-year": 4025
+   }
+  },
+  {
+   "name": "Panasonic",
+   "full_name": "PANASONIC HOLDINGS CORPORATION",
+   "patents": 12333,
+   "let_go": 7584,
+   "share": 0.614935538798346,
+   "stages": {
+    "3\u00bd-year": 1988,
+    "7\u00bd-year": 2563,
+    "11\u00bd-year": 3033
+   }
+  },
+  {
+   "name": "Xerox",
+   "full_name": "Xerox Corporation",
+   "patents": 15022,
+   "let_go": 7381,
+   "share": 0.49134602582878445,
+   "stages": {
+    "3\u00bd-year": 276,
+    "7\u00bd-year": 3266,
+    "11\u00bd-year": 3839
+   }
+  },
+  {
+   "name": "Hon Hai (Foxconn)",
+   "full_name": "Hon Hai Precision Ind. Co., Ltd.",
+   "patents": 8211,
+   "let_go": 7282,
+   "share": 0.8868590914626721,
+   "stages": {
+    "3\u00bd-year": 2741,
+    "7\u00bd-year": 3176,
+    "11\u00bd-year": 1365
+   }
+  },
+  {
+   "name": "Sharp",
+   "full_name": "SHARP KABUSHIKI KAISHA",
+   "patents": 13724,
+   "let_go": 7242,
+   "share": 0.5276887204896532,
+   "stages": {
+    "3\u00bd-year": 644,
+    "7\u00bd-year": 2292,
+    "11\u00bd-year": 4306
+   }
+  },
+  {
+   "name": "Micron Technology",
+   "full_name": "Micron Technology, Inc.",
+   "patents": 21421,
+   "let_go": 6844,
+   "share": 0.31949955650996686,
+   "stages": {
+    "3\u00bd-year": 262,
+    "7\u00bd-year": 2099,
+    "11\u00bd-year": 4483
+   }
+  },
+  {
+   "name": "BASF",
+   "full_name": "BASF SE",
+   "patents": 10018,
+   "let_go": 6537,
+   "share": 0.6525254541824715,
+   "stages": {
+    "3\u00bd-year": 2241,
+    "7\u00bd-year": 2447,
+    "11\u00bd-year": 1849
+   }
+  },
+  {
+   "name": "Toyota",
+   "full_name": "TOYOTA JIDOSHA KABUSHIKI KAISHA",
+   "patents": 9340,
+   "let_go": 5793,
+   "share": 0.6202355460385439,
+   "stages": {
+    "3\u00bd-year": 998,
+    "7\u00bd-year": 2106,
+    "11\u00bd-year": 2689
+   }
+  },
+  {
+   "name": "Motorola",
+   "full_name": "Motorola, Inc.",
+   "patents": 15356,
+   "let_go": 5652,
+   "share": 0.3680646001562907,
+   "stages": {
+    "3\u00bd-year": 1138,
+    "7\u00bd-year": 2128,
+    "11\u00bd-year": 2386
+   }
+  },
+  {
+   "name": "Broadcom",
+   "full_name": "Broadcom Corporation",
+   "patents": 7920,
+   "let_go": 5256,
+   "share": 0.6636363636363637,
+   "stages": {
+    "3\u00bd-year": 709,
+    "7\u00bd-year": 1688,
+    "11\u00bd-year": 2859
+   }
+  },
+  {
+   "name": "Semiconductor Energy Laboratory",
+   "full_name": "SEMICONDUCTOR ENERGY LABORATORY CO., LTD.",
+   "patents": 7609,
+   "let_go": 5082,
+   "share": 0.6678932842686293,
+   "stages": {
+    "3\u00bd-year": 155,
+    "7\u00bd-year": 1778,
+    "11\u00bd-year": 3149
+   }
+  },
+  {
+   "name": "Bayer",
+   "full_name": "Bayer Aktiengesellschaft",
+   "patents": 7414,
+   "let_go": 4997,
+   "share": 0.6739951443215538,
+   "stages": {
+    "3\u00bd-year": 1834,
+    "7\u00bd-year": 1861,
+    "11\u00bd-year": 1302
+   }
+  },
+  {
+   "name": "DuPont",
+   "full_name": "E.I. DU PONT DE NEMOURS AND COMPANY",
+   "patents": 9785,
+   "let_go": 4995,
+   "share": 0.5104752171691365,
+   "stages": {
+    "3\u00bd-year": 1469,
+    "7\u00bd-year": 1846,
+    "11\u00bd-year": 1680
+   }
+  },
+  {
+   "name": "Denso",
+   "full_name": "DENSO CORPORATION",
+   "patents": 9158,
+   "let_go": 4881,
+   "share": 0.5329766324525006,
+   "stages": {
+    "3\u00bd-year": 679,
+    "7\u00bd-year": 1551,
+    "11\u00bd-year": 2651
+   }
+  },
+  {
+   "name": "Fuji Xerox",
+   "full_name": "FUJI XEROX CO., LTD.",
+   "patents": 6650,
+   "let_go": 4655,
+   "share": 0.7,
+   "stages": {
+    "3\u00bd-year": 99,
+    "7\u00bd-year": 2205,
+    "11\u00bd-year": 2351
+   }
+  },
+  {
+   "name": "Infineon Technologies",
+   "full_name": "Infineon Technologies AG",
+   "patents": 8317,
+   "let_go": 4521,
+   "share": 0.543585427437778,
+   "stages": {
+    "3\u00bd-year": 309,
+    "7\u00bd-year": 927,
+    "11\u00bd-year": 3285
+   }
+  },
+  {
+   "name": "Fujifilm",
+   "full_name": "FUJIFILM Corporation",
+   "patents": 6283,
+   "let_go": 4222,
+   "share": 0.6719719879038676,
+   "stages": {
+    "3\u00bd-year": 866,
+    "7\u00bd-year": 1818,
+    "11\u00bd-year": 1538
+   }
+  },
+  {
+   "name": "University of California",
+   "full_name": "THE REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+   "patents": 7146,
+   "let_go": 4029,
+   "share": 0.5638119227539883,
+   "stages": {
+    "3\u00bd-year": 406,
+    "7\u00bd-year": 1702,
+    "11\u00bd-year": 1921
+   }
+  },
+  {
+   "name": "AT&T",
+   "full_name": "AT&T Intellectual Property I, L.P.",
+   "patents": 5252,
+   "let_go": 4020,
+   "share": 0.7654226961157654,
+   "stages": {
+    "3\u00bd-year": 579,
+    "7\u00bd-year": 1057,
+    "11\u00bd-year": 2384
+   }
+  },
+  {
+   "name": "Honeywell",
+   "full_name": "HONEYWELL INTERNATIONAL INC.",
+   "patents": 9112,
+   "let_go": 3967,
+   "share": 0.435359964881475,
+   "stages": {
+    "3\u00bd-year": 1127,
+    "7\u00bd-year": 1541,
+    "11\u00bd-year": 1299
+   }
+  },
+  {
+   "name": "Silverbrook Research",
+   "full_name": "Silverbrook Research Pty Ltd",
+   "patents": 4666,
+   "let_go": 3920,
+   "share": 0.8401200171453065,
+   "stages": {
+    "3\u00bd-year": 1236,
+    "7\u00bd-year": 1493,
+    "11\u00bd-year": 1191
+   }
+  },
+  {
+   "name": "Procter & Gamble",
+   "full_name": "The Procter & Gamble Company",
+   "patents": 7391,
+   "let_go": 3846,
+   "share": 0.5203626031660127,
+   "stages": {
+    "3\u00bd-year": 1138,
+    "7\u00bd-year": 1247,
+    "11\u00bd-year": 1461
+   }
+  },
+  {
+   "name": "ETRI (Korea)",
+   "full_name": "ELECTRONICS AND TELECOMMUNICATIONS RESEARCH INSTITUTE",
+   "patents": 5335,
+   "let_go": 3637,
+   "share": 0.6817244611059045,
+   "stages": {
+    "3\u00bd-year": 796,
+    "7\u00bd-year": 1638,
+    "11\u00bd-year": 1203
+   }
+  },
+  {
+   "name": "3M",
+   "full_name": "3M INNOVATIVE PROPERTIES COMPANY",
+   "patents": 6561,
+   "let_go": 3618,
+   "share": 0.551440329218107,
+   "stages": {
+    "3\u00bd-year": 597,
+    "7\u00bd-year": 1343,
+    "11\u00bd-year": 1678
+   }
+  },
+  {
+   "name": "Sanyo Electric",
+   "full_name": "SANYO ELECTRIC CO., LTD.",
+   "patents": 7000,
+   "let_go": 3581,
+   "share": 0.5115714285714286,
+   "stages": {
+    "3\u00bd-year": 966,
+    "7\u00bd-year": 1134,
+    "11\u00bd-year": 1481
+   }
+  },
+  {
+   "name": "Applied Materials",
+   "full_name": "Applied Materials, Inc.",
+   "patents": 6125,
+   "let_go": 3564,
+   "share": 0.5818775510204082,
+   "stages": {
+    "3\u00bd-year": 913,
+    "7\u00bd-year": 1186,
+    "11\u00bd-year": 1465
+   }
+  },
+  {
+   "name": "Qualcomm",
+   "full_name": "QUALCOMM Incorporated",
+   "patents": 7769,
+   "let_go": 3513,
+   "share": 0.45218174797271204,
+   "stages": {
+    "3\u00bd-year": 725,
+    "7\u00bd-year": 1287,
+    "11\u00bd-year": 1501
+   }
+  },
+  {
+   "name": "Seagate Technology",
+   "full_name": "Seagate Technology LLC",
+   "patents": 4837,
+   "let_go": 3186,
+   "share": 0.6586727310316312,
+   "stages": {
+    "3\u00bd-year": 391,
+    "7\u00bd-year": 606,
+    "11\u00bd-year": 2189
+   }
+  },
+  {
+   "name": "Ericsson",
+   "full_name": "TELEFONAKTIEBOLAGET LM ERICSSON (PUBL)",
+   "patents": 9884,
+   "let_go": 3098,
+   "share": 0.31343585592877377,
+   "stages": {
+    "3\u00bd-year": 209,
+    "7\u00bd-year": 1058,
+    "11\u00bd-year": 1831
+   }
+  },
+  {
+   "name": "Tencent",
+   "full_name": "TENCENT TECHNOLOGY (SHENZHEN) COMPANY LIMITED",
+   "patents": 3282,
+   "let_go": 3096,
+   "share": 0.943327239488117,
+   "stages": {
+    "3\u00bd-year": 2237,
+    "7\u00bd-year": 624,
+    "11\u00bd-year": 235
+   }
+  },
+  {
+   "name": "TSMC",
+   "full_name": "Taiwan Semiconductor Manufacturing Company, Ltd.",
+   "patents": 7518,
+   "let_go": 3049,
+   "share": 0.40555998935887205,
+   "stages": {
+    "3\u00bd-year": 11,
+    "7\u00bd-year": 622,
+    "11\u00bd-year": 2416
+   }
+  },
+  {
+   "name": "Boeing",
+   "full_name": "The Boeing Company",
+   "patents": 7611,
+   "let_go": 3019,
+   "share": 0.3966627250032847,
+   "stages": {
+    "3\u00bd-year": 229,
+    "7\u00bd-year": 643,
+    "11\u00bd-year": 2147
+   }
+  },
+  {
+   "name": "Nikon",
+   "full_name": "NIKON CORPORATION",
+   "patents": 5941,
+   "let_go": 3003,
+   "share": 0.5054704595185996,
+   "stages": {
+    "3\u00bd-year": 312,
+    "7\u00bd-year": 1145,
+    "11\u00bd-year": 1546
+   }
+  },
+  {
+   "name": "Cisco",
+   "full_name": "CISCO TECHNOLOGY, INC.",
+   "patents": 8508,
+   "let_go": 2908,
+   "share": 0.34179595674659147,
+   "stages": {
+    "3\u00bd-year": 31,
+    "7\u00bd-year": 202,
+    "11\u00bd-year": 2675
+   }
+  },
+  {
+   "name": "Brother",
+   "full_name": "Brother Kogyo Kabushiki Kaisha",
+   "patents": 8061,
+   "let_go": 2898,
+   "share": 0.35950874581317455,
+   "stages": {
+    "3\u00bd-year": 481,
+    "7\u00bd-year": 363,
+    "11\u00bd-year": 2054
+   }
+  },
+  {
+   "name": "Ford Global Technologies",
+   "full_name": "FORD GLOBAL TECHNOLOGIES, LLC",
+   "patents": 5889,
+   "let_go": 2884,
+   "share": 0.48972660893190695,
+   "stages": {
+    "3\u00bd-year": 317,
+    "7\u00bd-year": 1124,
+    "11\u00bd-year": 1443
+   }
+  },
+  {
+   "name": "Nissan Motor",
+   "full_name": "Nissan Motor Co., Ltd.",
+   "patents": 5587,
+   "let_go": 2857,
+   "share": 0.5113656703060676,
+   "stages": {
+    "3\u00bd-year": 637,
+    "7\u00bd-year": 1102,
+    "11\u00bd-year": 1118
+   }
+  },
+  {
+   "name": "SK hynix",
+   "full_name": "SK hynix Inc.",
+   "patents": 6290,
+   "let_go": 2856,
+   "share": 0.4540540540540541,
+   "stages": {
+    "3\u00bd-year": 1311,
+    "7\u00bd-year": 775,
+    "11\u00bd-year": 770
+   }
+  },
+  {
+   "name": "Nokia",
+   "full_name": "Nokia",
+   "patents": 6139,
+   "let_go": 2724,
+   "share": 0.4437204756474996,
+   "stages": {
+    "3\u00bd-year": 793,
+    "7\u00bd-year": 823,
+    "11\u00bd-year": 1108
+   }
+  },
+  {
+   "name": "Tokyo Electron",
+   "full_name": "Tokyo Electron Limited",
+   "patents": 4875,
+   "let_go": 2703,
+   "share": 0.5544615384615385,
+   "stages": {
+    "3\u00bd-year": 281,
+    "7\u00bd-year": 1121,
+    "11\u00bd-year": 1301
+   }
+  },
+  {
+   "name": "Apple",
+   "full_name": "Apple Inc.",
+   "patents": 4706,
+   "let_go": 2547,
+   "share": 0.541223969400765,
+   "stages": {
+    "3\u00bd-year": 115,
+    "7\u00bd-year": 461,
+    "11\u00bd-year": 1971
+   }
+  },
+  {
+   "name": "Delphi Technologies",
+   "full_name": "Delphi Technologies",
+   "patents": 4613,
+   "let_go": 2500,
+   "share": 0.5419466724474312,
+   "stages": {
+    "3\u00bd-year": 806,
+    "7\u00bd-year": 998,
+    "11\u00bd-year": 696
+   }
+  },
+  {
+   "name": "Advanced Micro Devices",
+   "full_name": "Advanced Micro Devices, Inc.",
+   "patents": 9733,
+   "let_go": 2485,
+   "share": 0.2553169629096887,
+   "stages": {
+    "3\u00bd-year": 828,
+    "7\u00bd-year": 411,
+    "11\u00bd-year": 1246
+   }
+  },
+  {
+   "name": "Renesas Technology",
+   "full_name": "Renesas Technology Corporation",
+   "patents": 3838,
+   "let_go": 2449,
+   "share": 0.6380927566440855,
+   "stages": {
+    "3\u00bd-year": 638,
+    "7\u00bd-year": 798,
+    "11\u00bd-year": 1013
+   }
+  },
+  {
+   "name": "Industrial Technology Research Institute",
+   "full_name": "Industrial Technology Research Institute",
+   "patents": 5486,
+   "let_go": 2398,
+   "share": 0.43711265038279257,
+   "stages": {
+    "3\u00bd-year": 52,
+    "7\u00bd-year": 770,
+    "11\u00bd-year": 1576
+   }
+  },
+  {
+   "name": "Lucent Technologies",
+   "full_name": "LUCENT TECHNOLOGIES INC.",
+   "patents": 9259,
+   "let_go": 2333,
+   "share": 0.2519710551895453,
+   "stages": {
+    "3\u00bd-year": 478,
+    "7\u00bd-year": 777,
+    "11\u00bd-year": 1078
+   }
+  },
+  {
+   "name": "Merck &",
+   "full_name": "MERCK & CO., INC.",
+   "patents": 2871,
+   "let_go": 2318,
+   "share": 0.8073841866945315,
+   "stages": {
+    "3\u00bd-year": 1159,
+    "7\u00bd-year": 755,
+    "11\u00bd-year": 404
+   }
+  },
+  {
+   "name": "Hitachi Global Storage Technologies Netherlands",
+   "full_name": "Hitachi Global Storage Technologies Netherlands B.V.",
+   "patents": 2619,
+   "let_go": 2257,
+   "share": 0.8617793050782742,
+   "stages": {
+    "3\u00bd-year": 419,
+    "7\u00bd-year": 1036,
+    "11\u00bd-year": 802
+   }
+  },
+  {
+   "name": "Sumitomo Chemical",
+   "full_name": "SUMITOMO CHEMICAL COMPANY, LIMITED",
+   "patents": 3413,
+   "let_go": 2256,
+   "share": 0.6610020509815412,
+   "stages": {
+    "3\u00bd-year": 733,
+    "7\u00bd-year": 841,
+    "11\u00bd-year": 682
+   }
+  },
+  {
+   "name": "Agilent Technologies",
+   "full_name": "Agilent Technologies, Inc.",
+   "patents": 3972,
+   "let_go": 2244,
+   "share": 0.5649546827794562,
+   "stages": {
+    "3\u00bd-year": 908,
+    "7\u00bd-year": 924,
+    "11\u00bd-year": 412
+   }
+  },
+  {
+   "name": "Lockheed Martin",
+   "full_name": "LOCKHEED MARTIN CORPORATION",
+   "patents": 3899,
+   "let_go": 2235,
+   "share": 0.5732239035650166,
+   "stages": {
+    "3\u00bd-year": 460,
+    "7\u00bd-year": 838,
+    "11\u00bd-year": 937
+   }
+  },
+  {
+   "name": "Caterpillar",
+   "full_name": "Caterpillar Inc.",
+   "patents": 4459,
+   "let_go": 2213,
+   "share": 0.49629961874859835,
+   "stages": {
+    "3\u00bd-year": 463,
+    "7\u00bd-year": 860,
+    "11\u00bd-year": 890
+   }
+  },
+  {
+   "name": "OKI Electric Industry",
+   "full_name": "OKI ELECTRIC INDUSTRY CO., LTD.",
+   "patents": 3985,
+   "let_go": 2119,
+   "share": 0.5317440401505646,
+   "stages": {
+    "3\u00bd-year": 198,
+    "7\u00bd-year": 945,
+    "11\u00bd-year": 976
+   }
+  },
+  {
+   "name": "Hoechst",
+   "full_name": "Hoechst GmbH",
+   "patents": 3173,
+   "let_go": 2111,
+   "share": 0.6653009769933816,
+   "stages": {
+    "3\u00bd-year": 794,
+    "7\u00bd-year": 758,
+    "11\u00bd-year": 559
+   }
+  },
+  {
+   "name": "Corning",
+   "full_name": "CORNING INCORPORATED",
+   "patents": 3405,
+   "let_go": 2105,
+   "share": 0.618208516886931,
+   "stages": {
+    "3\u00bd-year": 623,
+    "7\u00bd-year": 780,
+    "11\u00bd-year": 702
+   }
+  },
+  {
+   "name": "Nortel Networks",
+   "full_name": "Nortel Networks Limited",
+   "patents": 5314,
+   "let_go": 2073,
+   "share": 0.39010161836657886,
+   "stages": {
+    "3\u00bd-year": 316,
+    "7\u00bd-year": 764,
+    "11\u00bd-year": 993
+   }
+  },
+  {
+   "name": "Shell OIL",
+   "full_name": "SHELL OIL COMPANY",
+   "patents": 3885,
+   "let_go": 2064,
+   "share": 0.5312741312741313,
+   "stages": {
+    "3\u00bd-year": 513,
+    "7\u00bd-year": 723,
+    "11\u00bd-year": 828
+   }
+  },
+  {
+   "name": "TDK",
+   "full_name": "TDK CORPORATION",
+   "patents": 4417,
+   "let_go": 2050,
+   "share": 0.46411591577994116,
+   "stages": {
+    "3\u00bd-year": 404,
+    "7\u00bd-year": 711,
+    "11\u00bd-year": 935
+   }
+  },
+  {
+   "name": "Google",
+   "full_name": "GOOGLE LLC",
+   "patents": 3972,
+   "let_go": 2033,
+   "share": 0.5118328298086606,
+   "stages": {
+    "3\u00bd-year": 119,
+    "7\u00bd-year": 582,
+    "11\u00bd-year": 1332
+   }
+  },
+  {
+   "name": "Pfizer",
+   "full_name": "Pfizer Inc.",
+   "patents": 2560,
+   "let_go": 2022,
+   "share": 0.78984375,
+   "stages": {
+    "3\u00bd-year": 779,
+    "7\u00bd-year": 779,
+    "11\u00bd-year": 464
+   }
+  },
+  {
+   "name": "Massachusetts Institute of Technology",
+   "full_name": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+   "patents": 3286,
+   "let_go": 1985,
+   "share": 0.6040779062690201,
+   "stages": {
+    "3\u00bd-year": 199,
+    "7\u00bd-year": 906,
+    "11\u00bd-year": 880
+   }
+  },
+  {
+   "name": "Kimberly-Clark Worldwide",
+   "full_name": "Kimberly-Clark Worldwide, Inc.",
+   "patents": 3576,
+   "let_go": 1980,
+   "share": 0.5536912751677853,
+   "stages": {
+    "3\u00bd-year": 357,
+    "7\u00bd-year": 652,
+    "11\u00bd-year": 971
+   }
+  },
+  {
+   "name": "Yazaki",
+   "full_name": "YAZAKI CORPORATION",
+   "patents": 4374,
+   "let_go": 1970,
+   "share": 0.45038866026520347,
+   "stages": {
+    "3\u00bd-year": 267,
+    "7\u00bd-year": 706,
+    "11\u00bd-year": 997
+   }
+  },
+  {
+   "name": "Minnesota Mining and Manufacturing",
+   "full_name": "Minnesota Mining and Manufacturing Company",
+   "patents": 4605,
+   "let_go": 1953,
+   "share": 0.4241042345276873,
+   "stages": {
+    "3\u00bd-year": 386,
+    "7\u00bd-year": 737,
+    "11\u00bd-year": 830
+   }
+  },
+  {
+   "name": "Eli Lilly and",
+   "full_name": "Eli Lilly and Company",
+   "patents": 2439,
+   "let_go": 1920,
+   "share": 0.7872078720787208,
+   "stages": {
+    "3\u00bd-year": 543,
+    "7\u00bd-year": 863,
+    "11\u00bd-year": 514
+   }
+  },
+  {
+   "name": "THE DOW Chemical",
+   "full_name": "THE DOW CHEMICAL COMPANY",
+   "patents": 3055,
+   "let_go": 1912,
+   "share": 0.6258592471358428,
+   "stages": {
+    "3\u00bd-year": 603,
+    "7\u00bd-year": 797,
+    "11\u00bd-year": 512
+   }
+  },
+  {
+   "name": "Alps Electric",
+   "full_name": "ALPS ELECTRIC CO., LTD.",
+   "patents": 2902,
+   "let_go": 1867,
+   "share": 0.6433494141971055,
+   "stages": {
+    "3\u00bd-year": 503,
+    "7\u00bd-year": 734,
+    "11\u00bd-year": 630
+   }
+  },
+  {
+   "name": "Renesas Electronics",
+   "full_name": "Renesas Electronics Corporation",
+   "patents": 3028,
+   "let_go": 1859,
+   "share": 0.6139365918097754,
+   "stages": {
+    "3\u00bd-year": 845,
+    "7\u00bd-year": 745,
+    "11\u00bd-year": 269
+   }
+  },
+  {
+   "name": "Konica",
+   "full_name": "Konica Corporation",
+   "patents": 2970,
+   "let_go": 1840,
+   "share": 0.6195286195286195,
+   "stages": {
+    "3\u00bd-year": 477,
+    "7\u00bd-year": 727,
+    "11\u00bd-year": 636
+   }
+  },
+  {
+   "name": "Schlumberger Technology",
+   "full_name": "Schlumberger Technology Corporation",
+   "patents": 4444,
+   "let_go": 1823,
+   "share": 0.4102160216021602,
+   "stages": {
+    "3\u00bd-year": 223,
+    "7\u00bd-year": 765,
+    "11\u00bd-year": 835
+   }
+  },
+  {
+   "name": "Pioneer",
+   "full_name": "PIONEER CORPORATION",
+   "patents": 2104,
+   "let_go": 1804,
+   "share": 0.8574144486692015,
+   "stages": {
+    "3\u00bd-year": 768,
+    "7\u00bd-year": 671,
+    "11\u00bd-year": 365
+   }
+  },
+  {
+   "name": "Ford Motor",
+   "full_name": "Ford Motor Company",
+   "patents": 2983,
+   "let_go": 1761,
+   "share": 0.5903452899765337,
+   "stages": {
+    "3\u00bd-year": 242,
+    "7\u00bd-year": 715,
+    "11\u00bd-year": 804
+   }
+  },
+  {
+   "name": "Alcatel",
+   "full_name": "ALCATEL",
+   "patents": 3143,
+   "let_go": 1753,
+   "share": 0.5577473751193127,
+   "stages": {
+    "3\u00bd-year": 573,
+    "7\u00bd-year": 559,
+    "11\u00bd-year": 621
+   }
+  },
+  {
+   "name": "L'oreal",
+   "full_name": "L'OREAL",
+   "patents": 2383,
+   "let_go": 1723,
+   "share": 0.7230381871590432,
+   "stages": {
+    "3\u00bd-year": 481,
+    "7\u00bd-year": 694,
+    "11\u00bd-year": 548
+   }
+  },
+  {
+   "name": "Yamaha",
+   "full_name": "YAMAHA CORPORATION",
+   "patents": 3597,
+   "let_go": 1706,
+   "share": 0.47428412566027245,
+   "stages": {
+    "3\u00bd-year": 205,
+    "7\u00bd-year": 611,
+    "11\u00bd-year": 890
+   }
+  },
+  {
+   "name": "Boston Scientific Scimed",
+   "full_name": "Boston Scientific Scimed, Inc.",
+   "patents": 2443,
+   "let_go": 1687,
+   "share": 0.6905444126074498,
+   "stages": {
+    "3\u00bd-year": 309,
+    "7\u00bd-year": 602,
+    "11\u00bd-year": 776
+   }
+  },
+  {
+   "name": "Ciba-Geigy",
+   "full_name": "Ciba-Geigy",
+   "patents": 2590,
+   "let_go": 1687,
+   "share": 0.6513513513513514,
+   "stages": {
+    "3\u00bd-year": 535,
+    "7\u00bd-year": 669,
+    "11\u00bd-year": 483
+   }
+  },
+  {
+   "name": "Hyundai Motor",
+   "full_name": "Hyundai Motor Company",
+   "patents": 2551,
+   "let_go": 1665,
+   "share": 0.6526852214817719,
+   "stages": {
+    "3\u00bd-year": 280,
+    "7\u00bd-year": 618,
+    "11\u00bd-year": 767
+   }
+  },
+  {
+   "name": "Thomson Licensing",
+   "full_name": "Thomson Licensing",
+   "patents": 2893,
+   "let_go": 1659,
+   "share": 0.5734531628067749,
+   "stages": {
+    "3\u00bd-year": 299,
+    "7\u00bd-year": 671,
+    "11\u00bd-year": 689
+   }
+  },
+  {
+   "name": "Aisin Seiki",
+   "full_name": "AISIN SEIKI KABUSHIKI KAISHA",
+   "patents": 2588,
+   "let_go": 1657,
+   "share": 0.6402627511591963,
+   "stages": {
+    "3\u00bd-year": 401,
+    "7\u00bd-year": 580,
+    "11\u00bd-year": 676
+   }
+  },
+  {
+   "name": "Altera",
+   "full_name": "Altera Corporation",
+   "patents": 2758,
+   "let_go": 1630,
+   "share": 0.5910079767947788,
+   "stages": {
+    "3\u00bd-year": 64,
+    "7\u00bd-year": 431,
+    "11\u00bd-year": 1135
+   }
+  },
+  {
+   "name": "Winbond Electronics",
+   "full_name": "WINBOND ELECTRONICS CORP.",
+   "patents": 4638,
+   "let_go": 1588,
+   "share": 0.3423889607589478,
+   "stages": {
+    "3\u00bd-year": 675,
+    "7\u00bd-year": 564,
+    "11\u00bd-year": 349
+   }
+  },
+  {
+   "name": "Olympus",
+   "full_name": "OLYMPUS CORPORATION",
+   "patents": 2752,
+   "let_go": 1587,
+   "share": 0.576671511627907,
+   "stages": {
+    "3\u00bd-year": 122,
+    "7\u00bd-year": 357,
+    "11\u00bd-year": 1108
+   }
+  },
+  {
+   "name": "Freeescale Semiconductor",
+   "full_name": "Freeescale Semiconductor, Inc.",
+   "patents": 3552,
+   "let_go": 1572,
+   "share": 0.44256756756756754,
+   "stages": {
+    "3\u00bd-year": 18,
+    "7\u00bd-year": 638,
+    "11\u00bd-year": 916
+   }
+  },
+  {
+   "name": "Hoffmann-la Roche",
+   "full_name": "HOFFMANN-LA ROCHE INC.",
+   "patents": 2103,
+   "let_go": 1561,
+   "share": 0.7422729434141703,
+   "stages": {
+    "3\u00bd-year": 638,
+    "7\u00bd-year": 577,
+    "11\u00bd-year": 346
+   }
+  },
+  {
+   "name": "Agfa-Gevaert",
+   "full_name": "Agfa-Gevaert NV",
+   "patents": 1945,
+   "let_go": 1559,
+   "share": 0.8015424164524422,
+   "stages": {
+    "3\u00bd-year": 398,
+    "7\u00bd-year": 724,
+    "11\u00bd-year": 437
+   }
+  },
+  {
+   "name": "Baker Hughes Holdings",
+   "full_name": "Baker Hughes Holdings LLC",
+   "patents": 3739,
+   "let_go": 1559,
+   "share": 0.41695640545600426,
+   "stages": {
+    "3\u00bd-year": 368,
+    "7\u00bd-year": 460,
+    "11\u00bd-year": 731
+   }
+  },
+  {
+   "name": "Mobil Oil",
+   "full_name": "Mobil Oil Corporation",
+   "patents": 2334,
+   "let_go": 1545,
+   "share": 0.6619537275064268,
+   "stages": {
+    "3\u00bd-year": 602,
+    "7\u00bd-year": 574,
+    "11\u00bd-year": 369
+   }
+  },
+  {
+   "name": "Schering",
+   "full_name": "SCHERING CORPORATION",
+   "patents": 2182,
+   "let_go": 1539,
+   "share": 0.7053162236480294,
+   "stages": {
+    "3\u00bd-year": 504,
+    "7\u00bd-year": 559,
+    "11\u00bd-year": 476
+   }
+  },
+  {
+   "name": "Daimlerchrysler",
+   "full_name": "Daimlerchrysler AG",
+   "patents": 2998,
+   "let_go": 1522,
+   "share": 0.5076717811874583,
+   "stages": {
+    "3\u00bd-year": 621,
+    "7\u00bd-year": 493,
+    "11\u00bd-year": 408
+   }
+  },
+  {
+   "name": "NEC Electronics",
+   "full_name": "NEC Electronics Corporation",
+   "patents": 2432,
+   "let_go": 1512,
+   "share": 0.6217105263157895,
+   "stages": {
+    "3\u00bd-year": 448,
+    "7\u00bd-year": 517,
+    "11\u00bd-year": 547
+   }
+  },
+  {
+   "name": "Medtronic",
+   "full_name": "Medtronic, Inc.",
+   "patents": 4648,
+   "let_go": 1500,
+   "share": 0.3227194492254733,
+   "stages": {
+    "3\u00bd-year": 138,
+    "7\u00bd-year": 336,
+    "11\u00bd-year": 1026
+   }
+  },
+  {
+   "name": "THE Goodyear Tire & Rubber",
+   "full_name": "THE GOODYEAR TIRE & RUBBER COMPANY",
+   "patents": 2285,
+   "let_go": 1496,
+   "share": 0.6547045951859957,
+   "stages": {
+    "3\u00bd-year": 293,
+    "7\u00bd-year": 582,
+    "11\u00bd-year": 621
+   }
+  },
+  {
+   "name": "Eaton",
+   "full_name": "Eaton Corporation",
+   "patents": 3480,
+   "let_go": 1472,
+   "share": 0.42298850574712643,
+   "stages": {
+    "3\u00bd-year": 334,
+    "7\u00bd-year": 531,
+    "11\u00bd-year": 607
+   }
+  },
+  {
+   "name": "Nitto Denko",
+   "full_name": "NITTO DENKO CORPORATION",
+   "patents": 1991,
+   "let_go": 1470,
+   "share": 0.7383224510296333,
+   "stages": {
+    "3\u00bd-year": 360,
+    "7\u00bd-year": 569,
+    "11\u00bd-year": 541
+   }
+  },
+  {
+   "name": "Alcatel Lucent",
+   "full_name": "Alcatel Lucent",
+   "patents": 2193,
+   "let_go": 1462,
+   "share": 0.6666666666666666,
+   "stages": {
+    "3\u00bd-year": 57,
+    "7\u00bd-year": 514,
+    "11\u00bd-year": 891
+   }
+  },
+  {
+   "name": "Sumitomo Wiring Systems",
+   "full_name": "SUMITOMO WIRING SYSTEMS, LTD.",
+   "patents": 2404,
+   "let_go": 1458,
+   "share": 0.6064891846921797,
+   "stages": {
+    "3\u00bd-year": 291,
+    "7\u00bd-year": 523,
+    "11\u00bd-year": 644
+   }
+  },
+  {
+   "name": "NTT Docomo",
+   "full_name": "NTT DOCOMO, INC.",
+   "patents": 2014,
+   "let_go": 1444,
+   "share": 0.7169811320754716,
+   "stages": {
+    "3\u00bd-year": 357,
+    "7\u00bd-year": 638,
+    "11\u00bd-year": 449
+   }
+  },
+  {
+   "name": "Funai Electric",
+   "full_name": "FUNAI ELECTRIC CO., LTD.",
+   "patents": 1663,
+   "let_go": 1433,
+   "share": 0.8616957306073362,
+   "stages": {
+    "3\u00bd-year": 402,
+    "7\u00bd-year": 685,
+    "11\u00bd-year": 346
+   }
+  },
+  {
+   "name": "At&t",
+   "full_name": "AT&T CORP.",
+   "patents": 4178,
+   "let_go": 1427,
+   "share": 0.34155098133078027,
+   "stages": {
+    "3\u00bd-year": 106,
+    "7\u00bd-year": 562,
+    "11\u00bd-year": 759
+   }
+  },
+  {
+   "name": "Cardiac Pacemakers",
+   "full_name": "Cardiac Pacemakers, Inc.",
+   "patents": 2504,
+   "let_go": 1427,
+   "share": 0.569888178913738,
+   "stages": {
+    "3\u00bd-year": 118,
+    "7\u00bd-year": 475,
+    "11\u00bd-year": 834
+   }
+  },
+  {
+   "name": "Asahi Kogaku Kogyo",
+   "full_name": "Asahi Kogaku Kogyo Kabushiki Kaisha",
+   "patents": 2511,
+   "let_go": 1408,
+   "share": 0.5607327757865392,
+   "stages": {
+    "3\u00bd-year": 162,
+    "7\u00bd-year": 490,
+    "11\u00bd-year": 756
+   }
+  },
+  {
+   "name": "Abbott Laboratories",
+   "full_name": "Abbott Laboratories",
+   "patents": 2705,
+   "let_go": 1387,
+   "share": 0.5127541589648799,
+   "stages": {
+    "3\u00bd-year": 356,
+    "7\u00bd-year": 500,
+    "11\u00bd-year": 531
+   }
+  },
+  {
+   "name": "Shin-Etsu Chemical",
+   "full_name": "Shin-Etsu Chemical Co., Ltd.",
+   "patents": 3053,
+   "let_go": 1357,
+   "share": 0.44448083851948905,
+   "stages": {
+    "3\u00bd-year": 166,
+    "7\u00bd-year": 585,
+    "11\u00bd-year": 606
+   }
+  },
+  {
+   "name": "Board of Regents, the University of Texas System",
+   "full_name": "BOARD OF REGENTS, THE UNIVERSITY OF TEXAS SYSTEM",
+   "patents": 2122,
+   "let_go": 1353,
+   "share": 0.6376060320452404,
+   "stages": {
+    "3\u00bd-year": 254,
+    "7\u00bd-year": 610,
+    "11\u00bd-year": 489
+   }
+  },
+  {
+   "name": "Rohm",
+   "full_name": "ROHM CO., LTD.",
+   "patents": 3006,
+   "let_go": 1345,
+   "share": 0.44743845642049235,
+   "stages": {
+    "3\u00bd-year": 159,
+    "7\u00bd-year": 542,
+    "11\u00bd-year": 644
+   }
+  },
+  {
+   "name": "Mazda Motor",
+   "full_name": "Mazda Motor Corporation",
+   "patents": 1860,
+   "let_go": 1332,
+   "share": 0.7161290322580646,
+   "stages": {
+    "3\u00bd-year": 301,
+    "7\u00bd-year": 575,
+    "11\u00bd-year": 456
+   }
+  },
+  {
+   "name": "Murata Manufacturing",
+   "full_name": "MURATA MANUFACTURING CO., LTD.",
+   "patents": 4965,
+   "let_go": 1329,
+   "share": 0.2676737160120846,
+   "stages": {
+    "3\u00bd-year": 25,
+    "7\u00bd-year": 468,
+    "11\u00bd-year": 836
+   }
+  },
+  {
+   "name": "Heidelberger Druckmaschinen",
+   "full_name": "Heidelberger Druckmaschinen AG",
+   "patents": 2015,
+   "let_go": 1311,
+   "share": 0.6506203473945409,
+   "stages": {
+    "3\u00bd-year": 252,
+    "7\u00bd-year": 453,
+    "11\u00bd-year": 606
+   }
+  },
+  {
+   "name": "AlliedSignal",
+   "full_name": "AlliedSignal, Inc.",
+   "patents": 2596,
+   "let_go": 1294,
+   "share": 0.4984591679506934,
+   "stages": {
+    "3\u00bd-year": 360,
+    "7\u00bd-year": 453,
+    "11\u00bd-year": 481
+   }
+  },
+  {
+   "name": "Kyocera",
+   "full_name": "KYOCERA Corporation",
+   "patents": 1870,
+   "let_go": 1292,
+   "share": 0.6909090909090909,
+   "stages": {
+    "3\u00bd-year": 58,
+    "7\u00bd-year": 663,
+    "11\u00bd-year": 571
+   }
+  },
+  {
+   "name": "SmithKline Beecham",
+   "full_name": "SmithKline Beecham Limited",
+   "patents": 1646,
+   "let_go": 1279,
+   "share": 0.7770352369380316,
+   "stages": {
+    "3\u00bd-year": 298,
+    "7\u00bd-year": 361,
+    "11\u00bd-year": 620
+   }
+  },
+  {
+   "name": "Kao",
+   "full_name": "Kao Corporation",
+   "patents": 2248,
+   "let_go": 1268,
+   "share": 0.5640569395017794,
+   "stages": {
+    "3\u00bd-year": 177,
+    "7\u00bd-year": 395,
+    "11\u00bd-year": 696
+   }
+  },
+  {
+   "name": "Pioneer Electronic",
+   "full_name": "Pioneer Electronic Corporation",
+   "patents": 2015,
+   "let_go": 1263,
+   "share": 0.6267990074441687,
+   "stages": {
+    "3\u00bd-year": 343,
+    "7\u00bd-year": 481,
+    "11\u00bd-year": 439
+   }
+  },
+  {
+   "name": "Olympus Optical",
+   "full_name": "Olympus Optical Co., Ltd.",
+   "patents": 3483,
+   "let_go": 1238,
+   "share": 0.35544071202985933,
+   "stages": {
+    "3\u00bd-year": 201,
+    "7\u00bd-year": 412,
+    "11\u00bd-year": 625
+   }
+  },
+  {
+   "name": "NGK Insulators",
+   "full_name": "NGK INSULATORS, LTD.",
+   "patents": 2689,
+   "let_go": 1215,
+   "share": 0.45184083302342876,
+   "stages": {
+    "3\u00bd-year": 296,
+    "7\u00bd-year": 446,
+    "11\u00bd-year": 473
+   }
+  },
+  {
+   "name": "Advantest",
+   "full_name": "Advantest Corporation",
+   "patents": 1673,
+   "let_go": 1208,
+   "share": 0.722056186491333,
+   "stages": {
+    "3\u00bd-year": 356,
+    "7\u00bd-year": 497,
+    "11\u00bd-year": 355
+   }
+  },
+  {
+   "name": "Illinois Tool Works",
+   "full_name": "ILLINOIS TOOL WORKS INC.",
+   "patents": 3211,
+   "let_go": 1201,
+   "share": 0.37402678293366554,
+   "stages": {
+    "3\u00bd-year": 239,
+    "7\u00bd-year": 412,
+    "11\u00bd-year": 550
+   }
+  },
+  {
+   "name": "ZF Friedrichshafen",
+   "full_name": "ZF Friedrichshafen AG",
+   "patents": 1498,
+   "let_go": 1194,
+   "share": 0.7970627503337784,
+   "stages": {
+    "3\u00bd-year": 356,
+    "7\u00bd-year": 453,
+    "11\u00bd-year": 385
+   }
+  },
+  {
+   "name": "Texas Instruments",
+   "full_name": "Texas Instruments Incorporated",
+   "patents": 15648,
+   "let_go": 1193,
+   "share": 0.07623977505112474,
+   "stages": {
+    "3\u00bd-year": 164,
+    "7\u00bd-year": 444,
+    "11\u00bd-year": 585
+   }
+  },
+  {
+   "name": "UOP",
+   "full_name": "UOP LLC",
+   "patents": 2413,
+   "let_go": 1191,
+   "share": 0.4935764608371322,
+   "stages": {
+    "3\u00bd-year": 209,
+    "7\u00bd-year": 517,
+    "11\u00bd-year": 465
+   }
+  },
+  {
+   "name": "Halliburton Energy Services",
+   "full_name": "Halliburton Energy Services, Inc.",
+   "patents": 3380,
+   "let_go": 1190,
+   "share": 0.3520710059171598,
+   "stages": {
+    "3\u00bd-year": 231,
+    "7\u00bd-year": 327,
+    "11\u00bd-year": 632
+   }
+  },
+  {
+   "name": "Marvell International",
+   "full_name": "Marvell International Ltd.",
+   "patents": 2957,
+   "let_go": 1182,
+   "share": 0.3997294555292526,
+   "stages": {
+    "3\u00bd-year": 76,
+    "7\u00bd-year": 643,
+    "11\u00bd-year": 463
+   }
+  },
+  {
+   "name": "California Institute of Technology",
+   "full_name": "California Institute of Technology",
+   "patents": 2125,
+   "let_go": 1181,
+   "share": 0.5557647058823529,
+   "stages": {
+    "3\u00bd-year": 40,
+    "7\u00bd-year": 412,
+    "11\u00bd-year": 729
+   }
+  },
+  {
+   "name": "Lear",
+   "full_name": "Lear Corporation",
+   "patents": 1384,
+   "let_go": 1179,
+   "share": 0.851878612716763,
+   "stages": {
+    "3\u00bd-year": 402,
+    "7\u00bd-year": 476,
+    "11\u00bd-year": 301
+   }
+  },
+  {
+   "name": "Merck Patent",
+   "full_name": "Merck Patent GmbH",
+   "patents": 1778,
+   "let_go": 1159,
+   "share": 0.6518560179977503,
+   "stages": {
+    "3\u00bd-year": 319,
+    "7\u00bd-year": 437,
+    "11\u00bd-year": 403
+   }
+  },
+  {
+   "name": "Dow Corning",
+   "full_name": "Dow Corning Corporation",
+   "patents": 1896,
+   "let_go": 1153,
+   "share": 0.6081223628691983,
+   "stages": {
+    "3\u00bd-year": 295,
+    "7\u00bd-year": 485,
+    "11\u00bd-year": 373
+   }
+  },
+  {
+   "name": "Seiko Instruments",
+   "full_name": "SEIKO INSTRUMENTS INC.",
+   "patents": 2221,
+   "let_go": 1138,
+   "share": 0.5123818099954975,
+   "stages": {
+    "3\u00bd-year": 195,
+    "7\u00bd-year": 349,
+    "11\u00bd-year": 594
+   }
+  },
+  {
+   "name": "LSI",
+   "full_name": "LSI",
+   "patents": 1584,
+   "let_go": 1136,
+   "share": 0.7171717171717171,
+   "stages": {
+    "3\u00bd-year": 228,
+    "7\u00bd-year": 581,
+    "11\u00bd-year": 327
+   }
+  },
+  {
+   "name": "Koito Manufacturing",
+   "full_name": "KOITO MANUFACTURING CO., LTD.",
+   "patents": 1289,
+   "let_go": 1134,
+   "share": 0.8797517455391777,
+   "stages": {
+    "3\u00bd-year": 148,
+    "7\u00bd-year": 566,
+    "11\u00bd-year": 420
+   }
+  },
+  {
+   "name": "Agere Systems",
+   "full_name": "Agere Systems Inc.",
+   "patents": 2269,
+   "let_go": 1123,
+   "share": 0.494931687968268,
+   "stages": {
+    "3\u00bd-year": 48,
+    "7\u00bd-year": 329,
+    "11\u00bd-year": 746
+   }
+  },
+  {
+   "name": "Westinghouse Electric",
+   "full_name": "Westinghouse Electric Company LLC",
+   "patents": 2347,
+   "let_go": 1102,
+   "share": 0.46953557733276524,
+   "stages": {
+    "3\u00bd-year": 502,
+    "7\u00bd-year": 403,
+    "11\u00bd-year": 197
+   }
+  },
+  {
+   "name": "Air Products and Chemicals",
+   "full_name": "Air Products and Chemicals, Inc.",
+   "patents": 1968,
+   "let_go": 1101,
+   "share": 0.5594512195121951,
+   "stages": {
+    "3\u00bd-year": 249,
+    "7\u00bd-year": 428,
+    "11\u00bd-year": 424
+   }
+  },
+  {
+   "name": "Pitney Bowes",
+   "full_name": "Pitney Bowes Inc.",
+   "patents": 2039,
+   "let_go": 1091,
+   "share": 0.5350662089259441,
+   "stages": {
+    "3\u00bd-year": 40,
+    "7\u00bd-year": 351,
+    "11\u00bd-year": 700
+   }
+  },
+  {
+   "name": "Institut Francais DU Petrole",
+   "full_name": "INSTITUT FRANCAIS DU PETROLE",
+   "patents": 1922,
+   "let_go": 1089,
+   "share": 0.5665972944849116,
+   "stages": {
+    "3\u00bd-year": 201,
+    "7\u00bd-year": 425,
+    "11\u00bd-year": 463
+   }
+  },
+  {
+   "name": "Asahi Glass",
+   "full_name": "ASAHI GLASS CO., LTD.",
+   "patents": 1710,
+   "let_go": 1085,
+   "share": 0.6345029239766082,
+   "stages": {
+    "3\u00bd-year": 311,
+    "7\u00bd-year": 404,
+    "11\u00bd-year": 370
+   }
+  },
+  {
+   "name": "Bridgestone",
+   "full_name": "BRIDGESTONE CORPORATION",
+   "patents": 2285,
+   "let_go": 1079,
+   "share": 0.4722100656455142,
+   "stages": {
+    "3\u00bd-year": 240,
+    "7\u00bd-year": 307,
+    "11\u00bd-year": 532
+   }
+  },
+  {
+   "name": "InterDigital Technology",
+   "full_name": "InterDigital Technology Corporation",
+   "patents": 1605,
+   "let_go": 1066,
+   "share": 0.6641744548286604,
+   "stages": {
+    "3\u00bd-year": 134,
+    "7\u00bd-year": 452,
+    "11\u00bd-year": 480
+   }
+  },
+  {
+   "name": "Toyoda Gosei",
+   "full_name": "TOYODA GOSEI CO., LTD.",
+   "patents": 1700,
+   "let_go": 1059,
+   "share": 0.6229411764705882,
+   "stages": {
+    "3\u00bd-year": 264,
+    "7\u00bd-year": 355,
+    "11\u00bd-year": 440
+   }
+  },
+  {
+   "name": "Novartis",
+   "full_name": "NOVARTIS AG",
+   "patents": 1979,
+   "let_go": 1050,
+   "share": 0.5305709954522486,
+   "stages": {
+    "3\u00bd-year": 371,
+    "7\u00bd-year": 355,
+    "11\u00bd-year": 324
+   }
+  },
+  {
+   "name": "Phillips Petroleum",
+   "full_name": "Phillips Petroleum Company",
+   "patents": 1584,
+   "let_go": 1044,
+   "share": 0.6590909090909091,
+   "stages": {
+    "3\u00bd-year": 472,
+    "7\u00bd-year": 368,
+    "11\u00bd-year": 204
+   }
+  },
+  {
+   "name": "Minolta",
+   "full_name": "Minolta Co., Ltd.",
+   "patents": 2791,
+   "let_go": 1032,
+   "share": 0.3697599426728771,
+   "stages": {
+    "3\u00bd-year": 111,
+    "7\u00bd-year": 198,
+    "11\u00bd-year": 723
+   }
+  },
+  {
+   "name": "Sharp Laboratories of America",
+   "full_name": "Sharp Laboratories of America, Inc.",
+   "patents": 1702,
+   "let_go": 1026,
+   "share": 0.6028202115158637,
+   "stages": {
+    "3\u00bd-year": 44,
+    "7\u00bd-year": 302,
+    "11\u00bd-year": 680
+   }
+  },
+  {
+   "name": "United Technologies",
+   "full_name": "UNITED TECHNOLOGIES CORPORATION",
+   "patents": 3773,
+   "let_go": 1026,
+   "share": 0.2719321494831699,
+   "stages": {
+    "3\u00bd-year": 183,
+    "7\u00bd-year": 382,
+    "11\u00bd-year": 461
+   }
+  },
+  {
+   "name": "Konica Minolta Business Technologies",
+   "full_name": "Konica Minolta Business Technologies, Inc.",
+   "patents": 1957,
+   "let_go": 1000,
+   "share": 0.510986203372509,
+   "stages": {
+    "3\u00bd-year": 104,
+    "7\u00bd-year": 311,
+    "11\u00bd-year": 585
+   }
+  },
+  {
+   "name": "Molex",
+   "full_name": "Molex, LLC",
+   "patents": 1606,
+   "let_go": 998,
+   "share": 0.6214196762141968,
+   "stages": {
+    "3\u00bd-year": 195,
+    "7\u00bd-year": 381,
+    "11\u00bd-year": 422
+   }
+  },
+  {
+   "name": "Black & Decker",
+   "full_name": "BLACK & DECKER INC.",
+   "patents": 1793,
+   "let_go": 992,
+   "share": 0.5532626882320134,
+   "stages": {
+    "3\u00bd-year": 68,
+    "7\u00bd-year": 136,
+    "11\u00bd-year": 788
+   }
+  },
+  {
+   "name": "LG Display",
+   "full_name": "LG Display Co., Ltd.",
+   "patents": 3449,
+   "let_go": 991,
+   "share": 0.28732966077123806,
+   "stages": {
+    "3\u00bd-year": 47,
+    "7\u00bd-year": 265,
+    "11\u00bd-year": 679
+   }
+  },
+  {
+   "name": "Wyeth",
+   "full_name": "Wyeth, LLC",
+   "patents": 1181,
+   "let_go": 988,
+   "share": 0.8365791701947503,
+   "stages": {
+    "3\u00bd-year": 460,
+    "7\u00bd-year": 405,
+    "11\u00bd-year": 123
+   }
+  },
+  {
+   "name": "TRW",
+   "full_name": "TRW Limited",
+   "patents": 2041,
+   "let_go": 982,
+   "share": 0.48113669769720724,
+   "stages": {
+    "3\u00bd-year": 152,
+    "7\u00bd-year": 447,
+    "11\u00bd-year": 383
+   }
+  },
+  {
+   "name": "Asml Netherlands",
+   "full_name": "ASML NETHERLANDS B.V.",
+   "patents": 1883,
+   "let_go": 980,
+   "share": 0.5204460966542751,
+   "stages": {
+    "3\u00bd-year": 177,
+    "7\u00bd-year": 400,
+    "11\u00bd-year": 403
+   }
+  },
+  {
+   "name": "Ciba Specialty Chemicals",
+   "full_name": "Ciba Specialty Chemicals Corporation",
+   "patents": 1507,
+   "let_go": 977,
+   "share": 0.648307896483079,
+   "stages": {
+    "3\u00bd-year": 304,
+    "7\u00bd-year": 371,
+    "11\u00bd-year": 302
+   }
+  },
+  {
+   "name": "Visteon Global Technologies",
+   "full_name": "Visteon Global Technologies, Inc.",
+   "patents": 1502,
+   "let_go": 976,
+   "share": 0.6498002663115846,
+   "stages": {
+    "3\u00bd-year": 418,
+    "7\u00bd-year": 300,
+    "11\u00bd-year": 258
+   }
+  },
+  {
+   "name": "Astrazeneca",
+   "full_name": "ASTRAZENECA AB",
+   "patents": 1128,
+   "let_go": 975,
+   "share": 0.8643617021276596,
+   "stages": {
+    "3\u00bd-year": 482,
+    "7\u00bd-year": 332,
+    "11\u00bd-year": 161
+   }
+  },
+  {
+   "name": "Dai Nippon Printing",
+   "full_name": "Dai Nippon Printing Co., Ltd.",
+   "patents": 1842,
+   "let_go": 973,
+   "share": 0.5282301845819761,
+   "stages": {
+    "3\u00bd-year": 209,
+    "7\u00bd-year": 331,
+    "11\u00bd-year": 433
+   }
+  },
+  {
+   "name": "Sprint Communications",
+   "full_name": "SPRINT COMMUNICATIONS COMPANY, L.P.",
+   "patents": 2013,
+   "let_go": 969,
+   "share": 0.481371087928465,
+   "stages": {
+    "3\u00bd-year": 207,
+    "7\u00bd-year": 437,
+    "11\u00bd-year": 325
+   }
+  },
+  {
+   "name": "Sumitomo Rubber Industries",
+   "full_name": "SUMITOMO RUBBER INDUSTRIES, LTD.",
+   "patents": 1627,
+   "let_go": 957,
+   "share": 0.58819913952059,
+   "stages": {
+    "3\u00bd-year": 128,
+    "7\u00bd-year": 416,
+    "11\u00bd-year": 413
+   }
+  },
+  {
+   "name": "The Board of Trustees of the Leland Stanford Junior University",
+   "full_name": "The Board of Trustees of the Leland Stanford Junior University",
+   "patents": 1687,
+   "let_go": 952,
+   "share": 0.5643153526970954,
+   "stages": {
+    "3\u00bd-year": 247,
+    "7\u00bd-year": 387,
+    "11\u00bd-year": 318
+   }
+  },
+  {
+   "name": "Henkel Kommanditgesellschaft auf Aktien",
+   "full_name": "Henkel Kommanditgesellschaft auf Aktien",
+   "patents": 1276,
+   "let_go": 944,
+   "share": 0.7398119122257053,
+   "stages": {
+    "3\u00bd-year": 489,
+    "7\u00bd-year": 257,
+    "11\u00bd-year": 198
+   }
+  },
+  {
+   "name": "Yamaha Hatsudoki",
+   "full_name": "YAMAHA HATSUDOKI KABUSHIKI KAISHA",
+   "patents": 2228,
+   "let_go": 936,
+   "share": 0.42010771992818674,
+   "stages": {
+    "3\u00bd-year": 139,
+    "7\u00bd-year": 363,
+    "11\u00bd-year": 434
+   }
+  },
+  {
+   "name": "Whitaker &",
+   "full_name": "Whitaker & Company",
+   "patents": 1694,
+   "let_go": 931,
+   "share": 0.5495867768595041,
+   "stages": {
+    "3\u00bd-year": 214,
+    "7\u00bd-year": 398,
+    "11\u00bd-year": 319
+   }
+  },
+  {
+   "name": "Warner-lambert",
+   "full_name": "WARNER-LAMBERT COMPANY LLC",
+   "patents": 1398,
+   "let_go": 924,
+   "share": 0.6609442060085837,
+   "stages": {
+    "3\u00bd-year": 329,
+    "7\u00bd-year": 341,
+    "11\u00bd-year": 254
+   }
+  },
+  {
+   "name": "Colgate-Palmolive",
+   "full_name": "Colgate-Palmolive Company",
+   "patents": 1489,
+   "let_go": 918,
+   "share": 0.6165211551376762,
+   "stages": {
+    "3\u00bd-year": 403,
+    "7\u00bd-year": 333,
+    "11\u00bd-year": 182
+   }
+  },
+  {
+   "name": "Hoya",
+   "full_name": "HOYA CORPORATION",
+   "patents": 1534,
+   "let_go": 913,
+   "share": 0.5951760104302477,
+   "stages": {
+    "3\u00bd-year": 212,
+    "7\u00bd-year": 356,
+    "11\u00bd-year": 345
+   }
+  },
+  {
+   "name": "Imperial Chemical Industries",
+   "full_name": "IMPERIAL CHEMICAL INDUSTRIES LIMITED",
+   "patents": 1407,
+   "let_go": 909,
+   "share": 0.6460554371002132,
+   "stages": {
+    "3\u00bd-year": 416,
+    "7\u00bd-year": 290,
+    "11\u00bd-year": 203
+   }
+  },
+  {
+   "name": "Daewoo Electronics",
+   "full_name": "Daewoo Electronics Corporation",
+   "patents": 1274,
+   "let_go": 901,
+   "share": 0.707221350078493,
+   "stages": {
+    "3\u00bd-year": 441,
+    "7\u00bd-year": 293,
+    "11\u00bd-year": 167
+   }
+  },
+  {
+   "name": "Fuji Electric",
+   "full_name": "FUJI ELECTRIC CO., LTD.",
+   "patents": 1597,
+   "let_go": 897,
+   "share": 0.5616781465247339,
+   "stages": {
+    "3\u00bd-year": 197,
+    "7\u00bd-year": 402,
+    "11\u00bd-year": 298
+   }
+  },
+  {
+   "name": "ExxonMobil Chemical Patents",
+   "full_name": "ExxonMobil Chemical Patents Inc.",
+   "patents": 1791,
+   "let_go": 884,
+   "share": 0.4935790061418202,
+   "stages": {
+    "3\u00bd-year": 262,
+    "7\u00bd-year": 270,
+    "11\u00bd-year": 352
+   }
+  },
+  {
+   "name": "Yahoo Holdings",
+   "full_name": "YAHOO HOLDINGS, INC.",
+   "patents": 1490,
+   "let_go": 876,
+   "share": 0.5879194630872483,
+   "stages": {
+    "3\u00bd-year": 0,
+    "7\u00bd-year": 140,
+    "11\u00bd-year": 736
+   }
+  },
+  {
+   "name": "Rohm and Haas",
+   "full_name": "Rohm and Haas Company",
+   "patents": 1736,
+   "let_go": 866,
+   "share": 0.4988479262672811,
+   "stages": {
+    "3\u00bd-year": 218,
+    "7\u00bd-year": 336,
+    "11\u00bd-year": 312
+   }
+  },
+  {
+   "name": "STMICROELECTRONICS S.r.l.",
+   "full_name": "STMICROELECTRONICS S.r.l.",
+   "patents": 4367,
+   "let_go": 863,
+   "share": 0.1976185024043966,
+   "stages": {
+    "3\u00bd-year": 25,
+    "7\u00bd-year": 98,
+    "11\u00bd-year": 740
+   }
+  },
+  {
+   "name": "Nestec",
+   "full_name": "NESTEC S.A.",
+   "patents": 1442,
+   "let_go": 861,
+   "share": 0.5970873786407767,
+   "stages": {
+    "3\u00bd-year": 148,
+    "7\u00bd-year": 340,
+    "11\u00bd-year": 373
+   }
+  },
+  {
+   "name": "LSI Logic",
+   "full_name": "LSI Logic Corporation",
+   "patents": 3705,
+   "let_go": 845,
+   "share": 0.22807017543859648,
+   "stages": {
+    "3\u00bd-year": 5,
+    "7\u00bd-year": 98,
+    "11\u00bd-year": 742
+   }
+  },
+  {
+   "name": "Deere &",
+   "full_name": "DEERE & COMPANY",
+   "patents": 2857,
+   "let_go": 836,
+   "share": 0.2926146307315366,
+   "stages": {
+    "3\u00bd-year": 199,
+    "7\u00bd-year": 281,
+    "11\u00bd-year": 356
+   }
+  },
+  {
+   "name": "Daikin Industries",
+   "full_name": "DAIKIN INDUSTRIES, LTD.",
+   "patents": 1611,
+   "let_go": 831,
+   "share": 0.515828677839851,
+   "stages": {
+    "3\u00bd-year": 101,
+    "7\u00bd-year": 349,
+    "11\u00bd-year": 381
+   }
+  },
+  {
+   "name": "Degussa",
+   "full_name": "Degussa AG",
+   "patents": 1293,
+   "let_go": 831,
+   "share": 0.642691415313225,
+   "stages": {
+    "3\u00bd-year": 292,
+    "7\u00bd-year": 256,
+    "11\u00bd-year": 283
+   }
+  },
+  {
+   "name": "Fanuc",
+   "full_name": "FANUC CORPORATION",
+   "patents": 1626,
+   "let_go": 831,
+   "share": 0.511070110701107,
+   "stages": {
+    "3\u00bd-year": 309,
+    "7\u00bd-year": 269,
+    "11\u00bd-year": 253
+   }
+  },
+  {
+   "name": "Fujitsu Semiconductor",
+   "full_name": "FUJITSU SEMICONDUCTOR LIMITED",
+   "patents": 1208,
+   "let_go": 829,
+   "share": 0.6862582781456954,
+   "stages": {
+    "3\u00bd-year": 16,
+    "7\u00bd-year": 474,
+    "11\u00bd-year": 339
+   }
+  },
+  {
+   "name": "Council of Scientific and Industrial Research",
+   "full_name": "Council of Scientific and Industrial Research",
+   "patents": 1229,
+   "let_go": 825,
+   "share": 0.6712774613506917,
+   "stages": {
+    "3\u00bd-year": 85,
+    "7\u00bd-year": 320,
+    "11\u00bd-year": 420
+   }
+  },
+  {
+   "name": "Fuji Jukogyo",
+   "full_name": "Fuji Jukogyo Kabushiki Kaisha",
+   "patents": 1299,
+   "let_go": 818,
+   "share": 0.6297151655119323,
+   "stages": {
+    "3\u00bd-year": 159,
+    "7\u00bd-year": 306,
+    "11\u00bd-year": 353
+   }
+  },
+  {
+   "name": "Wisconsin Alumni Research Foundation",
+   "full_name": "Wisconsin Alumni Research Foundation",
+   "patents": 1963,
+   "let_go": 810,
+   "share": 0.41263372389200204,
+   "stages": {
+    "3\u00bd-year": 69,
+    "7\u00bd-year": 289,
+    "11\u00bd-year": 452
+   }
+  },
+  {
+   "name": "Pacesetter",
+   "full_name": "PACESETTER, INC.",
+   "patents": 1659,
+   "let_go": 807,
+   "share": 0.4864376130198915,
+   "stages": {
+    "3\u00bd-year": 9,
+    "7\u00bd-year": 142,
+    "11\u00bd-year": 656
+   }
+  },
+  {
+   "name": "Takeda Chemical Industries",
+   "full_name": "Takeda Chemical Industries Ltd.",
+   "patents": 1108,
+   "let_go": 801,
+   "share": 0.7229241877256317,
+   "stages": {
+    "3\u00bd-year": 274,
+    "7\u00bd-year": 273,
+    "11\u00bd-year": 254
+   }
+  },
+  {
+   "name": "Elpida Memory",
+   "full_name": "ELPIDA MEMORY, INC.",
+   "patents": 1344,
+   "let_go": 797,
+   "share": 0.5930059523809523,
+   "stages": {
+    "3\u00bd-year": 199,
+    "7\u00bd-year": 368,
+    "11\u00bd-year": 230
+   }
+  },
+  {
+   "name": "Novo Nordisk",
+   "full_name": "Novo Nordisk A/S",
+   "patents": 1204,
+   "let_go": 794,
+   "share": 0.659468438538206,
+   "stages": {
+    "3\u00bd-year": 249,
+    "7\u00bd-year": 298,
+    "11\u00bd-year": 247
+   }
+  },
+  {
+   "name": "THE Trustees of Columbia University in the City of NEW York",
+   "full_name": "THE TRUSTEES OF COLUMBIA UNIVERSITY IN THE CITY OF NEW YORK",
+   "patents": 1085,
+   "let_go": 789,
+   "share": 0.727188940092166,
+   "stages": {
+    "3\u00bd-year": 143,
+    "7\u00bd-year": 360,
+    "11\u00bd-year": 286
+   }
+  },
+  {
+   "name": "Casio Computer",
+   "full_name": "CASIO COMPUTER CO., LTD.",
+   "patents": 2230,
+   "let_go": 788,
+   "share": 0.35336322869955156,
+   "stages": {
+    "3\u00bd-year": 60,
+    "7\u00bd-year": 267,
+    "11\u00bd-year": 461
+   }
+  },
+  {
+   "name": "Raytheon",
+   "full_name": "Raytheon Company",
+   "patents": 3744,
+   "let_go": 786,
+   "share": 0.20993589743589744,
+   "stages": {
+    "3\u00bd-year": 205,
+    "7\u00bd-year": 219,
+    "11\u00bd-year": 362
+   }
+  },
+  {
+   "name": "Whirlpool",
+   "full_name": "Whirlpool Corporation",
+   "patents": 1390,
+   "let_go": 786,
+   "share": 0.5654676258992806,
+   "stages": {
+    "3\u00bd-year": 140,
+    "7\u00bd-year": 267,
+    "11\u00bd-year": 379
+   }
+  },
+  {
+   "name": "Hughes Aircraft",
+   "full_name": "Hughes Aircraft Company",
+   "patents": 2409,
+   "let_go": 783,
+   "share": 0.32503113325031135,
+   "stages": {
+    "3\u00bd-year": 237,
+    "7\u00bd-year": 214,
+    "11\u00bd-year": 332
+   }
+  },
+  {
+   "name": "Rolls-royce",
+   "full_name": "ROLLS-ROYCE plc",
+   "patents": 1583,
+   "let_go": 779,
+   "share": 0.4921036007580543,
+   "stages": {
+    "3\u00bd-year": 67,
+    "7\u00bd-year": 221,
+    "11\u00bd-year": 491
+   }
+  },
+  {
+   "name": "Pioneer Hi-bred International",
+   "full_name": "PIONEER HI-BRED INTERNATIONAL, INC.",
+   "patents": 2925,
+   "let_go": 775,
+   "share": 0.26495726495726496,
+   "stages": {
+    "3\u00bd-year": 201,
+    "7\u00bd-year": 239,
+    "11\u00bd-year": 335
+   }
+  },
+  {
+   "name": "Showa Denko",
+   "full_name": "Showa Denko K.K.",
+   "patents": 1432,
+   "let_go": 766,
+   "share": 0.5349162011173184,
+   "stages": {
+    "3\u00bd-year": 192,
+    "7\u00bd-year": 287,
+    "11\u00bd-year": 287
+   }
+  },
+  {
+   "name": "Kabushiki Kaisha Toyoda Jidoshokki Seisakusho",
+   "full_name": "Kabushiki Kaisha Toyoda Jidoshokki Seisakusho",
+   "patents": 934,
+   "let_go": 752,
+   "share": 0.8051391862955032,
+   "stages": {
+    "3\u00bd-year": 323,
+    "7\u00bd-year": 244,
+    "11\u00bd-year": 185
+   }
+  },
+  {
+   "name": "Sony Ericsson Mobile Communications",
+   "full_name": "Sony Ericsson Mobile Communications AB",
+   "patents": 958,
+   "let_go": 752,
+   "share": 0.7849686847599165,
+   "stages": {
+    "3\u00bd-year": 43,
+    "7\u00bd-year": 429,
+    "11\u00bd-year": 280
+   }
+  },
+  {
+   "name": "L'Oreal",
+   "full_name": "L'Oreal S.A.",
+   "patents": 1000,
+   "let_go": 751,
+   "share": 0.751,
+   "stages": {
+    "3\u00bd-year": 262,
+    "7\u00bd-year": 289,
+    "11\u00bd-year": 200
+   }
+  },
+  {
+   "name": "Hitachi High-Technologies",
+   "full_name": "Hitachi High-Technologies Corporation",
+   "patents": 1381,
+   "let_go": 750,
+   "share": 0.5430847212165097,
+   "stages": {
+    "3\u00bd-year": 161,
+    "7\u00bd-year": 269,
+    "11\u00bd-year": 320
+   }
+  },
+  {
+   "name": "Ebara",
+   "full_name": "EBARA CORPORATION",
+   "patents": 1364,
+   "let_go": 744,
+   "share": 0.5454545454545454,
+   "stages": {
+    "3\u00bd-year": 152,
+    "7\u00bd-year": 310,
+    "11\u00bd-year": 282
+   }
+  },
+  {
+   "name": "Shimano",
+   "full_name": "SHIMANO INC.",
+   "patents": 1414,
+   "let_go": 741,
+   "share": 0.5240452616690241,
+   "stages": {
+    "3\u00bd-year": 113,
+    "7\u00bd-year": 240,
+    "11\u00bd-year": 388
+   }
+  },
+  {
+   "name": "NXP",
+   "full_name": "NXP B.V.",
+   "patents": 1864,
+   "let_go": 734,
+   "share": 0.3937768240343348,
+   "stages": {
+    "3\u00bd-year": 152,
+    "7\u00bd-year": 235,
+    "11\u00bd-year": 347
+   }
+  },
+  {
+   "name": "Dr. Ing. h.c. F. Porsche",
+   "full_name": "Dr. Ing. h.c. F. Porsche Aktiengesellschaft",
+   "patents": 1149,
+   "let_go": 732,
+   "share": 0.6370757180156658,
+   "stages": {
+    "3\u00bd-year": 168,
+    "7\u00bd-year": 278,
+    "11\u00bd-year": 286
+   }
+  },
+  {
+   "name": "Exxon Research and Engineering",
+   "full_name": "Exxon Research and Engineering Company",
+   "patents": 1250,
+   "let_go": 732,
+   "share": 0.5856,
+   "stages": {
+    "3\u00bd-year": 286,
+    "7\u00bd-year": 257,
+    "11\u00bd-year": 189
+   }
+  },
+  {
+   "name": "Texaco",
+   "full_name": "Texaco Inc.",
+   "patents": 966,
+   "let_go": 729,
+   "share": 0.7546583850931677,
+   "stages": {
+    "3\u00bd-year": 231,
+    "7\u00bd-year": 286,
+    "11\u00bd-year": 212
+   }
+  },
+  {
+   "name": "Tyco Electronics",
+   "full_name": "Tyco Electronics Co., Ltd",
+   "patents": 1486,
+   "let_go": 727,
+   "share": 0.4892328398384926,
+   "stages": {
+    "3\u00bd-year": 113,
+    "7\u00bd-year": 276,
+    "11\u00bd-year": 338
+   }
+  },
+  {
+   "name": "Eastman Chemical",
+   "full_name": "Eastman Chemical Company",
+   "patents": 1420,
+   "let_go": 726,
+   "share": 0.5112676056338028,
+   "stages": {
+    "3\u00bd-year": 208,
+    "7\u00bd-year": 279,
+    "11\u00bd-year": 239
+   }
+  },
+  {
+   "name": "Allergan",
+   "full_name": "Allergan, Inc.",
+   "patents": 1456,
+   "let_go": 722,
+   "share": 0.4958791208791209,
+   "stages": {
+    "3\u00bd-year": 152,
+    "7\u00bd-year": 184,
+    "11\u00bd-year": 386
+   }
+  },
+  {
+   "name": "Department of Health and Human Services",
+   "full_name": "Department of Health and Human Services",
+   "patents": 1639,
+   "let_go": 722,
+   "share": 0.4405125076266016,
+   "stages": {
+    "3\u00bd-year": 102,
+    "7\u00bd-year": 222,
+    "11\u00bd-year": 398
+   }
+  },
+  {
+   "name": "NGK Spark Plug",
+   "full_name": "NGK SPARK PLUG CO., LTD.",
+   "patents": 1384,
+   "let_go": 721,
+   "share": 0.5209537572254336,
+   "stages": {
+    "3\u00bd-year": 54,
+    "7\u00bd-year": 227,
+    "11\u00bd-year": 440
+   }
+  },
+  {
+   "name": "Fu Zhun Precision Industry (Shen Zhen)",
+   "full_name": "Fu Zhun Precision Industry (Shen Zhen) Co., Ltd.",
+   "patents": 761,
+   "let_go": 718,
+   "share": 0.9434954007884363,
+   "stages": {
+    "3\u00bd-year": 451,
+    "7\u00bd-year": 232,
+    "11\u00bd-year": 35
+   }
+  },
+  {
+   "name": "Bristol-myers Squibb",
+   "full_name": "BRISTOL-MYERS SQUIBB COMPANY",
+   "patents": 2454,
+   "let_go": 714,
+   "share": 0.29095354523227385,
+   "stages": {
+    "3\u00bd-year": 153,
+    "7\u00bd-year": 241,
+    "11\u00bd-year": 320
+   }
+  },
+  {
+   "name": "Furukawa Electric",
+   "full_name": "FURUKAWA ELECTRIC CO., LTD.",
+   "patents": 1467,
+   "let_go": 708,
+   "share": 0.48261758691206547,
+   "stages": {
+    "3\u00bd-year": 125,
+    "7\u00bd-year": 237,
+    "11\u00bd-year": 346
+   }
+  },
+  {
+   "name": "Akzo Nobel",
+   "full_name": "AKZO NOBEL N.V.",
+   "patents": 1204,
+   "let_go": 707,
+   "share": 0.5872093023255814,
+   "stages": {
+    "3\u00bd-year": 243,
+    "7\u00bd-year": 250,
+    "11\u00bd-year": 214
+   }
+  },
+  {
+   "name": "Lam Research",
+   "full_name": "Lam Research Corporation",
+   "patents": 1707,
+   "let_go": 705,
+   "share": 0.4130052724077329,
+   "stages": {
+    "3\u00bd-year": 103,
+    "7\u00bd-year": 235,
+    "11\u00bd-year": 367
+   }
+  },
+  {
+   "name": "Harris",
+   "full_name": "HARRIS CORPORATION",
+   "patents": 2218,
+   "let_go": 703,
+   "share": 0.3169522091974752,
+   "stages": {
+    "3\u00bd-year": 101,
+    "7\u00bd-year": 256,
+    "11\u00bd-year": 346
+   }
+  },
+  {
+   "name": "Omron",
+   "full_name": "OMRON CORPORATION",
+   "patents": 1329,
+   "let_go": 703,
+   "share": 0.5289691497366441,
+   "stages": {
+    "3\u00bd-year": 226,
+    "7\u00bd-year": 249,
+    "11\u00bd-year": 228
+   }
+  },
+  {
+   "name": "Nippon Telegraph and Telephone",
+   "full_name": "NIPPON TELEGRAPH AND TELEPHONE CORPORATION",
+   "patents": 1469,
+   "let_go": 700,
+   "share": 0.4765146358066712,
+   "stages": {
+    "3\u00bd-year": 45,
+    "7\u00bd-year": 253,
+    "11\u00bd-year": 402
+   }
+  },
+  {
+   "name": "Baxter International",
+   "full_name": "Baxter International Inc.",
+   "patents": 1594,
+   "let_go": 699,
+   "share": 0.4385194479297365,
+   "stages": {
+    "3\u00bd-year": 146,
+    "7\u00bd-year": 252,
+    "11\u00bd-year": 301
+   }
+  },
+  {
+   "name": "Ajinomoto",
+   "full_name": "AJINOMOTO CO., INC.",
+   "patents": 1250,
+   "let_go": 691,
+   "share": 0.5528,
+   "stages": {
+    "3\u00bd-year": 148,
+    "7\u00bd-year": 295,
+    "11\u00bd-year": 248
+   }
+  },
+  {
+   "name": "Pentax",
+   "full_name": "Pentax Corporation",
+   "patents": 865,
+   "let_go": 689,
+   "share": 0.7965317919075144,
+   "stages": {
+    "3\u00bd-year": 206,
+    "7\u00bd-year": 276,
+    "11\u00bd-year": 207
+   }
+  },
+  {
+   "name": "Minebea",
+   "full_name": "Minebea Co., Ltd.",
+   "patents": 952,
+   "let_go": 688,
+   "share": 0.7226890756302521,
+   "stages": {
+    "3\u00bd-year": 149,
+    "7\u00bd-year": 250,
+    "11\u00bd-year": 289
+   }
+  },
+  {
+   "name": "Thomson-CSF",
+   "full_name": "Thomson-CSF",
+   "patents": 1026,
+   "let_go": 688,
+   "share": 0.6705653021442495,
+   "stages": {
+    "3\u00bd-year": 280,
+    "7\u00bd-year": 226,
+    "11\u00bd-year": 182
+   }
+  },
+  {
+   "name": "Genentech",
+   "full_name": "Genentech, Inc.",
+   "patents": 2046,
+   "let_go": 686,
+   "share": 0.33528836754643204,
+   "stages": {
+    "3\u00bd-year": 153,
+    "7\u00bd-year": 219,
+    "11\u00bd-year": 314
+   }
+  },
+  {
+   "name": "Juniper Networks",
+   "full_name": "Juniper Networks, Inc.",
+   "patents": 1547,
+   "let_go": 686,
+   "share": 0.4434389140271493,
+   "stages": {
+    "3\u00bd-year": 65,
+    "7\u00bd-year": 324,
+    "11\u00bd-year": 297
+   }
+  },
+  {
+   "name": "ADC Telecommunications",
+   "full_name": "ADC Telecommunications, Inc.",
+   "patents": 1453,
+   "let_go": 685,
+   "share": 0.47143840330351,
+   "stages": {
+    "3\u00bd-year": 39,
+    "7\u00bd-year": 223,
+    "11\u00bd-year": 423
+   }
+  },
+  {
+   "name": "Cornell Research Foundation",
+   "full_name": "Cornell Research Foundation, Inc.",
+   "patents": 1151,
+   "let_go": 684,
+   "share": 0.5942658557775847,
+   "stages": {
+    "3\u00bd-year": 102,
+    "7\u00bd-year": 198,
+    "11\u00bd-year": 384
+   }
+  },
+  {
+   "name": "Japan Science and Technology Agency",
+   "full_name": "Japan Science and Technology Agency",
+   "patents": 785,
+   "let_go": 683,
+   "share": 0.870063694267516,
+   "stages": {
+    "3\u00bd-year": 219,
+    "7\u00bd-year": 261,
+    "11\u00bd-year": 203
+   }
+  },
+  {
+   "name": "Rambus",
+   "full_name": "Rambus Inc.",
+   "patents": 1106,
+   "let_go": 683,
+   "share": 0.6175406871609403,
+   "stages": {
+    "3\u00bd-year": 66,
+    "7\u00bd-year": 196,
+    "11\u00bd-year": 421
+   }
+  },
+  {
+   "name": "Covidien LP",
+   "full_name": "Covidien LP",
+   "patents": 1099,
+   "let_go": 678,
+   "share": 0.6169244767970883,
+   "stages": {
+    "3\u00bd-year": 75,
+    "7\u00bd-year": 174,
+    "11\u00bd-year": 429
+   }
+  },
+  {
+   "name": "Korea Institute of Science and Technology",
+   "full_name": "Korea Institute of Science and Technology",
+   "patents": 844,
+   "let_go": 677,
+   "share": 0.8021327014218009,
+   "stages": {
+    "3\u00bd-year": 18,
+    "7\u00bd-year": 472,
+    "11\u00bd-year": 187
+   }
+  },
+  {
+   "name": "Fuji Photo Optical",
+   "full_name": "Fuji Photo Optical Co., Ltd.",
+   "patents": 1036,
+   "let_go": 675,
+   "share": 0.6515444015444015,
+   "stages": {
+    "3\u00bd-year": 104,
+    "7\u00bd-year": 210,
+    "11\u00bd-year": 361
+   }
+  },
+  {
+   "name": "Komatsu",
+   "full_name": "KOMATSU LTD.",
+   "patents": 1197,
+   "let_go": 674,
+   "share": 0.5630743525480367,
+   "stages": {
+    "3\u00bd-year": 201,
+    "7\u00bd-year": 233,
+    "11\u00bd-year": 240
+   }
+  },
+  {
+   "name": "Aisin AW",
+   "full_name": "AISIN AW CO., LTD.",
+   "patents": 1158,
+   "let_go": 672,
+   "share": 0.5803108808290155,
+   "stages": {
+    "3\u00bd-year": 105,
+    "7\u00bd-year": 278,
+    "11\u00bd-year": 289
+   }
+  },
+  {
+   "name": "THE Regents of the University of Michigan",
+   "full_name": "THE REGENTS OF THE UNIVERSITY OF MICHIGAN",
+   "patents": 1240,
+   "let_go": 671,
+   "share": 0.5411290322580645,
+   "stages": {
+    "3\u00bd-year": 91,
+    "7\u00bd-year": 268,
+    "11\u00bd-year": 312
+   }
+  },
+  {
+   "name": "Kyocera Mita",
+   "full_name": "KYOCERA MITA CORPORATION",
+   "patents": 1045,
+   "let_go": 670,
+   "share": 0.6411483253588517,
+   "stages": {
+    "3\u00bd-year": 72,
+    "7\u00bd-year": 228,
+    "11\u00bd-year": 370
+   }
+  },
+  {
+   "name": "Victor Company of Japan",
+   "full_name": "Victor Company of Japan, Ltd.",
+   "patents": 1703,
+   "let_go": 669,
+   "share": 0.3928361714621257,
+   "stages": {
+    "3\u00bd-year": 87,
+    "7\u00bd-year": 221,
+    "11\u00bd-year": 361
+   }
+  },
+  {
+   "name": "Exxon Chemical Patents",
+   "full_name": "Exxon Chemical Patents, Inc.",
+   "patents": 1257,
+   "let_go": 666,
+   "share": 0.5298329355608592,
+   "stages": {
+    "3\u00bd-year": 175,
+    "7\u00bd-year": 267,
+    "11\u00bd-year": 224
+   }
+  },
+  {
+   "name": "G.D. Searle",
+   "full_name": "G.D. Searle LLC",
+   "patents": 912,
+   "let_go": 664,
+   "share": 0.7280701754385965,
+   "stages": {
+    "3\u00bd-year": 122,
+    "7\u00bd-year": 233,
+    "11\u00bd-year": 309
+   }
+  },
+  {
+   "name": "GE Medical Systems Global Technology",
+   "full_name": "GE Medical Systems Global Technology Company, LLC",
+   "patents": 1228,
+   "let_go": 663,
+   "share": 0.5399022801302932,
+   "stages": {
+    "3\u00bd-year": 123,
+    "7\u00bd-year": 281,
+    "11\u00bd-year": 259
+   }
+  },
+  {
+   "name": "THE Invention Science Fund I",
+   "full_name": "THE INVENTION SCIENCE FUND I, LLC",
+   "patents": 806,
+   "let_go": 662,
+   "share": 0.8213399503722084,
+   "stages": {
+    "3\u00bd-year": 88,
+    "7\u00bd-year": 361,
+    "11\u00bd-year": 213
+   }
+  },
+  {
+   "name": "Hyundai Electronics Industries",
+   "full_name": "Hyundai Electronics Industries Co. Ltd.",
+   "patents": 2348,
+   "let_go": 660,
+   "share": 0.28109028960817717,
+   "stages": {
+    "3\u00bd-year": 30,
+    "7\u00bd-year": 135,
+    "11\u00bd-year": 495
+   }
+  },
+  {
+   "name": "Alcatel-Lucent USA",
+   "full_name": "Alcatel-Lucent USA Inc.",
+   "patents": 1128,
+   "let_go": 656,
+   "share": 0.5815602836879432,
+   "stages": {
+    "3\u00bd-year": 6,
+    "7\u00bd-year": 155,
+    "11\u00bd-year": 495
+   }
+  },
+  {
+   "name": "FMC",
+   "full_name": "FMC CORPORATION",
+   "patents": 1045,
+   "let_go": 656,
+   "share": 0.6277511961722488,
+   "stages": {
+    "3\u00bd-year": 194,
+    "7\u00bd-year": 244,
+    "11\u00bd-year": 218
+   }
+  },
+  {
+   "name": "Western Digital Technologies",
+   "full_name": "WESTERN DIGITAL TECHNOLOGIES, INC.",
+   "patents": 1014,
+   "let_go": 656,
+   "share": 0.6469428007889546,
+   "stages": {
+    "3\u00bd-year": 33,
+    "7\u00bd-year": 236,
+    "11\u00bd-year": 387
+   }
+  },
+  {
+   "name": "Verizon Patent and Licensing",
+   "full_name": "Verizon Patent and Licensing Inc.",
+   "patents": 938,
+   "let_go": 654,
+   "share": 0.697228144989339,
+   "stages": {
+    "3\u00bd-year": 67,
+    "7\u00bd-year": 162,
+    "11\u00bd-year": 425
+   }
+  },
+  {
+   "name": "IGT",
+   "full_name": "IGT",
+   "patents": 1874,
+   "let_go": 652,
+   "share": 0.3479188900747065,
+   "stages": {
+    "3\u00bd-year": 86,
+    "7\u00bd-year": 129,
+    "11\u00bd-year": 437
+   }
+  },
+  {
+   "name": "Takata",
+   "full_name": "TAKATA CORPORATION",
+   "patents": 1072,
+   "let_go": 646,
+   "share": 0.6026119402985075,
+   "stages": {
+    "3\u00bd-year": 108,
+    "7\u00bd-year": 175,
+    "11\u00bd-year": 363
+   }
+  },
+  {
+   "name": "Toray Industries",
+   "full_name": "TORAY INDUSTRIES, INC.",
+   "patents": 1198,
+   "let_go": 645,
+   "share": 0.5383973288814691,
+   "stages": {
+    "3\u00bd-year": 137,
+    "7\u00bd-year": 254,
+    "11\u00bd-year": 254
+   }
+  },
+  {
+   "name": "Advanced Cardiovascular Systems",
+   "full_name": "Advanced Cardiovascular Systems, Inc.",
+   "patents": 1406,
+   "let_go": 644,
+   "share": 0.45803698435277385,
+   "stages": {
+    "3\u00bd-year": 41,
+    "7\u00bd-year": 252,
+    "11\u00bd-year": 351
+   }
+  },
+  {
+   "name": "Nippon Steel",
+   "full_name": "NIPPON STEEL CORPORATION",
+   "patents": 1405,
+   "let_go": 643,
+   "share": 0.4576512455516014,
+   "stages": {
+    "3\u00bd-year": 128,
+    "7\u00bd-year": 301,
+    "11\u00bd-year": 214
+   }
+  },
+  {
+   "name": "The Yokohama Rubber",
+   "full_name": "The Yokohama Rubber Co., LTD.",
+   "patents": 876,
+   "let_go": 638,
+   "share": 0.728310502283105,
+   "stages": {
+    "3\u00bd-year": 162,
+    "7\u00bd-year": 256,
+    "11\u00bd-year": 220
+   }
+  },
+  {
+   "name": "Shimadzu",
+   "full_name": "SHIMADZU CORPORATION",
+   "patents": 1088,
+   "let_go": 635,
+   "share": 0.5836397058823529,
+   "stages": {
+    "3\u00bd-year": 134,
+    "7\u00bd-year": 261,
+    "11\u00bd-year": 240
+   }
+  },
+  {
+   "name": "Acushnet",
+   "full_name": "Acushnet Company",
+   "patents": 1415,
+   "let_go": 634,
+   "share": 0.4480565371024735,
+   "stages": {
+    "3\u00bd-year": 57,
+    "7\u00bd-year": 174,
+    "11\u00bd-year": 403
+   }
+  },
+  {
+   "name": "Battelle Memorial Institute",
+   "full_name": "Battelle Memorial Institute",
+   "patents": 1048,
+   "let_go": 632,
+   "share": 0.6030534351145038,
+   "stages": {
+    "3\u00bd-year": 116,
+    "7\u00bd-year": 214,
+    "11\u00bd-year": 302
+   }
+  },
+  {
+   "name": "HRL Laboratories",
+   "full_name": "HRL Laboratories, LLC",
+   "patents": 804,
+   "let_go": 629,
+   "share": 0.7823383084577115,
+   "stages": {
+    "3\u00bd-year": 79,
+    "7\u00bd-year": 274,
+    "11\u00bd-year": 276
+   }
+  },
+  {
+   "name": "Amazon",
+   "full_name": "Amazon Technologies, Inc.",
+   "patents": 1188,
+   "let_go": 627,
+   "share": 0.5277777777777778,
+   "stages": {
+    "3\u00bd-year": 0,
+    "7\u00bd-year": 231,
+    "11\u00bd-year": 396
+   }
+  },
+  {
+   "name": "Mercedes-benz Group",
+   "full_name": "MERCEDES-BENZ GROUP AG",
+   "patents": 807,
+   "let_go": 627,
+   "share": 0.7769516728624535,
+   "stages": {
+    "3\u00bd-year": 118,
+    "7\u00bd-year": 316,
+    "11\u00bd-year": 193
+   }
+  },
+  {
+   "name": "Symantec",
+   "full_name": "Symantec Corporation",
+   "patents": 1403,
+   "let_go": 627,
+   "share": 0.44689950106913756,
+   "stages": {
+    "3\u00bd-year": 4,
+    "7\u00bd-year": 88,
+    "11\u00bd-year": 535
+   }
+  },
+  {
+   "name": "Janssen Pharmaceutica",
+   "full_name": "Janssen Pharmaceutica NV",
+   "patents": 1134,
+   "let_go": 624,
+   "share": 0.5502645502645502,
+   "stages": {
+    "3\u00bd-year": 102,
+    "7\u00bd-year": 151,
+    "11\u00bd-year": 371
+   }
+  },
+  {
+   "name": "Mitsumi Electric",
+   "full_name": "MITSUMI ELECTRIC CO., LTD.",
+   "patents": 857,
+   "let_go": 623,
+   "share": 0.7269544924154026,
+   "stages": {
+    "3\u00bd-year": 217,
+    "7\u00bd-year": 242,
+    "11\u00bd-year": 164
+   }
+  },
+  {
+   "name": "Scimed Life Systems",
+   "full_name": "Scimed Life Systems, Inc.",
+   "patents": 1823,
+   "let_go": 622,
+   "share": 0.34119583104772355,
+   "stages": {
+    "3\u00bd-year": 48,
+    "7\u00bd-year": 138,
+    "11\u00bd-year": 436
+   }
+  },
+  {
+   "name": "Tektronix",
+   "full_name": "Tektronix, Inc.",
+   "patents": 1324,
+   "let_go": 621,
+   "share": 0.4690332326283988,
+   "stages": {
+    "3\u00bd-year": 161,
+    "7\u00bd-year": 232,
+    "11\u00bd-year": 228
+   }
+  },
+  {
+   "name": "Georgia Tech Research",
+   "full_name": "GEORGIA TECH RESEARCH CORPORATION",
+   "patents": 909,
+   "let_go": 619,
+   "share": 0.680968096809681,
+   "stages": {
+    "3\u00bd-year": 62,
+    "7\u00bd-year": 224,
+    "11\u00bd-year": 333
+   }
+  },
+  {
+   "name": "Northrop Grumman",
+   "full_name": "NORTHROP GRUMMAN CORPORATION",
+   "patents": 1947,
+   "let_go": 618,
+   "share": 0.31741140215716485,
+   "stages": {
+    "3\u00bd-year": 142,
+    "7\u00bd-year": 222,
+    "11\u00bd-year": 254
+   }
+  },
+  {
+   "name": "MediaTek",
+   "full_name": "MediaTek Inc.",
+   "patents": 1567,
+   "let_go": 617,
+   "share": 0.3937460114869177,
+   "stages": {
+    "3\u00bd-year": 40,
+    "7\u00bd-year": 244,
+    "11\u00bd-year": 333
+   }
+  },
+  {
+   "name": "Idemitsu Kosan",
+   "full_name": "IDEMITSU KOSAN CO., LTD.",
+   "patents": 1092,
+   "let_go": 615,
+   "share": 0.5631868131868132,
+   "stages": {
+    "3\u00bd-year": 129,
+    "7\u00bd-year": 277,
+    "11\u00bd-year": 209
+   }
+  },
+  {
+   "name": "Huawei Technologies",
+   "full_name": "HUAWEI TECHNOLOGIES CO., LTD.",
+   "patents": 2008,
+   "let_go": 614,
+   "share": 0.3057768924302789,
+   "stages": {
+    "3\u00bd-year": 20,
+    "7\u00bd-year": 108,
+    "11\u00bd-year": 486
+   }
+  },
+  {
+   "name": "Sun Microsystems",
+   "full_name": "Sun Microsystems Inc.",
+   "patents": 7490,
+   "let_go": 614,
+   "share": 0.08197596795727637,
+   "stages": {
+    "3\u00bd-year": 115,
+    "7\u00bd-year": 226,
+    "11\u00bd-year": 273
+   }
+  },
+  {
+   "name": "Carrier",
+   "full_name": "CARRIER CORPORATION",
+   "patents": 1438,
+   "let_go": 613,
+   "share": 0.42628650904033377,
+   "stages": {
+    "3\u00bd-year": 147,
+    "7\u00bd-year": 214,
+    "11\u00bd-year": 252
+   }
+  },
+  {
+   "name": "Shenzhen Futaihong Precision Industry",
+   "full_name": "SHENZHEN FUTAIHONG PRECISION INDUSTRY CO., LTD.",
+   "patents": 621,
+   "let_go": 609,
+   "share": 0.9806763285024155,
+   "stages": {
+    "3\u00bd-year": 391,
+    "7\u00bd-year": 160,
+    "11\u00bd-year": 58
+   }
+  },
+  {
+   "name": "The BOC Group",
+   "full_name": "The BOC Group Limited",
+   "patents": 901,
+   "let_go": 608,
+   "share": 0.6748057713651499,
+   "stages": {
+    "3\u00bd-year": 173,
+    "7\u00bd-year": 230,
+    "11\u00bd-year": 205
+   }
+  },
+  {
+   "name": "The General Hospital",
+   "full_name": "The General Hospital Corporation",
+   "patents": 1106,
+   "let_go": 607,
+   "share": 0.5488245931283906,
+   "stages": {
+    "3\u00bd-year": 101,
+    "7\u00bd-year": 238,
+    "11\u00bd-year": 268
+   }
+  },
+  {
+   "name": "Dana",
+   "full_name": "DANA LIMITED",
+   "patents": 1147,
+   "let_go": 604,
+   "share": 0.5265911072362686,
+   "stages": {
+    "3\u00bd-year": 118,
+    "7\u00bd-year": 239,
+    "11\u00bd-year": 247
+   }
+  },
+  {
+   "name": "L'Air Liquide, Societe Anonyme pour l'Etude et l'Exploitation des Proc\u00e9d\u00e9s Georges Claude",
+   "full_name": "L'Air Liquide, Societe Anonyme pour l'Etude et l'Exploitation des Proc\u00e9d\u00e9s Georges Claude",
+   "patents": 851,
+   "let_go": 601,
+   "share": 0.7062279670975323,
+   "stages": {
+    "3\u00bd-year": 168,
+    "7\u00bd-year": 242,
+    "11\u00bd-year": 191
+   }
+  },
+  {
+   "name": "NTN",
+   "full_name": "NTN CORPORATION",
+   "patents": 1225,
+   "let_go": 601,
+   "share": 0.4906122448979592,
+   "stages": {
+    "3\u00bd-year": 163,
+    "7\u00bd-year": 232,
+    "11\u00bd-year": 206
+   }
+  },
+  {
+   "name": "Unisys",
+   "full_name": "Unisys Corporation",
+   "patents": 2000,
+   "let_go": 600,
+   "share": 0.3,
+   "stages": {
+    "3\u00bd-year": 72,
+    "7\u00bd-year": 228,
+    "11\u00bd-year": 300
+   }
+  },
+  {
+   "name": "Dongbu Electronics",
+   "full_name": "Dongbu Electronics, Co. Ltd.",
+   "patents": 840,
+   "let_go": 596,
+   "share": 0.7095238095238096,
+   "stages": {
+    "3\u00bd-year": 165,
+    "7\u00bd-year": 310,
+    "11\u00bd-year": 121
+   }
+  },
+  {
+   "name": "Nippondenso",
+   "full_name": "Nippondenso Co., Ltd.",
+   "patents": 1791,
+   "let_go": 596,
+   "share": 0.3327749860413177,
+   "stages": {
+    "3\u00bd-year": 37,
+    "7\u00bd-year": 188,
+    "11\u00bd-year": 371
+   }
+  },
+  {
+   "name": "MAN Roland Druckmaschinen",
+   "full_name": "MAN Roland Druckmaschinen AG",
+   "patents": 708,
+   "let_go": 595,
+   "share": 0.8403954802259888,
+   "stages": {
+    "3\u00bd-year": 121,
+    "7\u00bd-year": 288,
+    "11\u00bd-year": 186
+   }
+  }
+ ]
+}

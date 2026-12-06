@@ -63,6 +63,18 @@ def load_text(path: Path, kind: str, only: set[str] | None = None) -> dict[str, 
 _WORD = re.compile(r"[A-Za-z]+(?:'[a-z]+)?")
 _TOKEN = re.compile(r"\S+")
 _HYPHEN_BREAK = re.compile(r"[a-z]-\s+[a-z]")
+# Tokens that look odd but are normal patent text, not OCR damage:
+#   numbers (12.5, 3/4), hyphenated or slashed terms (CO2-removal, I/O),
+#   reference numerals glued to words in PatentsView text (member120, portion30of),
+#   figure and part labels (5A, X2), abbreviations (e.g, i.e), and math symbols.
+_CLEAN_OTHER = re.compile(
+    r"[\d.,%/-]+"
+    r"|[A-Za-z0-9]+(?:[-/][A-Za-z0-9]+)+"
+    r"|[A-Za-z]+\d+[A-Za-z]*"
+    r"|\d+[A-Za-z]{1,2}"
+    r"|(?:[A-Za-z]\.)+[A-Za-z]?"
+    r"|[=<>+×÷±≤≥°~*]"
+)
 
 
 @dataclass(frozen=True)
@@ -82,7 +94,7 @@ def text_quality(text: str, min_chars: int = 2000, min_clean_ratio: float = 0.85
     clean = 0
     for t in tokens:
         core = t.strip(".,;:()[]\"'!?")
-        if not core or _WORD.fullmatch(core) or re.fullmatch(r"[\d.,%/-]+", core) or re.fullmatch(r"[A-Za-z]+[-/][A-Za-z0-9]+", core):
+        if not core or _WORD.fullmatch(core) or _CLEAN_OTHER.fullmatch(core):
             clean += 1
     ratio = clean / len(tokens) if tokens else 0.0
     breaks = len(_HYPHEN_BREAK.findall(text))

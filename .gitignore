@@ -6,3 +6,6 @@ __pycache__/
 # Raw sources, caches and run outputs live outside Git (BRD: Run model > Storage)
 data/
 .env
+site/
+.claude/launch.json
+.DS_Store

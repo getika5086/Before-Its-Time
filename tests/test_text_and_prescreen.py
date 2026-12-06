@@ -142,3 +142,18 @@ def test_prescreen_and_sample_end_to_end(tmp_path, capsys):
     assert next(r for r in rows if r["patent"] == "5000003")["desc_passed"] == "Y"
     assert (run / "sample" / "text" / "5000003.txt").exists()
     assert "high power consumption" in (run / "sample" / "hits.md").read_text()
+
+    assert main(["prescreen", "--run", str(run), "--desc", str(desc)]) == 0
+    out = capsys.readouterr().out
+    assert "Screened: 5 · text OK: 5 · passed: 1 (20.0%)" in out
+    import json
+    hits = [json.loads(l) for l in (run / "prescreen_hits.jsonl").read_text().splitlines()]
+    assert [h["patent"] for h in hits] == ["5000003"]
+    assert hits[0]["hits"][0]["sentence"] == "The receiver has high power consumption."
+
+
+def test_text_quality_accepts_glued_reference_numerals():
+    # PatentsView 2013+ text glues drawing numbers to words; that is not OCR damage.
+    text = ("The support member120is attached to the portion30of the housing assembly45, e.g., by "
+            "screws. See FIG. 5A where X2 = 3 and the CO2-removal unit12is shown. ") * 40
+    assert text_quality(text).ok

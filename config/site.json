@@ -1,0 +1,6 @@
+{
+  "_note": "Website settings. contact_url is where 'Suggest an idea' and 'Report a mistake' go (a form, an email mailto: link or an issues page). Leave it empty until there is one; the site then says so instead of showing a broken link. base_url is the public address, used for citation links; empty means relative links only.",
+  "site_name": "Before Its Time",
+  "base_url": "",
+  "contact_url": ""
+}

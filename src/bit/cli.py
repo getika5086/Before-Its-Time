@@ -1,4 +1,4 @@
-"""Command line: `bit codes`, `bit spike`, `bit prescreen`, `bit sample`.
+"""Command line: `bit codes`, `bit spike`, `bit prescreen`, `bit sample`, `bit judge`.
 
     bit codes MAINTFEE_FILE
         List every event code in the file with its count and configured role.
@@ -7,13 +7,19 @@
         Run the M1 data spike: record source checksums, find lapsed patents,
         apply v1 scope, and write the funnel to data/runs/<run-id>/.
 
-    bit prescreen --run RUN_DIR --abstracts g_patent_abstract.tsv.zip
-        Keyword pre-screen (P4) over the abstracts of every in-scope patent.
+    bit prescreen --run RUN_DIR (--abstracts FILE | --desc FILE [--desc ...])
+        Keyword pre-screen (P4) over every in-scope patent's abstract, or over
+        every in-scope patent found in the given description files.
 
     bit sample --run RUN_DIR --desc g_detail_desc_text_YYYY.zip [--desc ...]
                [--titles g_patent.tsv.zip] [--abstracts g_patent_abstract.tsv.zip] [--n 100]
         Draw the full-text sample, balanced across classes; check text quality
         and pre-screen each description. Writes RUN_DIR/sample/.
+
+    bit judge --run RUN_DIR --titles g_patent.tsv.zip [--n N] [--seed S] [--workers W]
+        Ask the local model (Ollama, config/judge.json) which pre-screen sentences
+        are real "held back" limits. --n judges a year-balanced random subset.
+        Writes RUN_DIR/judge/.
 
 v1 is a one-time build from a fixed source snapshot (BRD: One-time build
 changes), so there is no download command and no diff between runs.
@@ -88,13 +94,23 @@ def cmd_spike(args: argparse.Namespace) -> int:
 
 def cmd_prescreen(args: argparse.Namespace) -> int:
     from .prescreen import load_prescreen
-    from .sample import run_prescreen_abstracts
+    from .sample import run_prescreen_abstracts, run_prescreen_descriptions
 
-    summary = run_prescreen_abstracts(Path(args.run), Path(args.abstracts), load_scope(), load_prescreen())
-    print(f"In scope: {summary['in_scope']:,} · with abstract: {summary['with_abstract']:,} · "
-          f"passed: {summary['passed']:,} ({summary['pass_rate']:.1%})")
+    if bool(args.abstracts) == bool(args.desc):
+        raise SystemExit("give either --abstracts or --desc")
+    if args.desc:
+        summary = run_prescreen_descriptions(Path(args.run), [Path(d) for d in args.desc],
+                                             load_scope(), load_prescreen())
+        print(f"Screened: {summary['screened']:,} · text OK: {summary['text_ok']:,} · "
+              f"passed: {summary['passed']:,} ({summary['pass_rate']:.1%})")
+        for yr, c in summary["by_year"].items():
+            print(f"  {yr}: {c['passed']:,} of {c['total']:,} ({c['passed'] / c['total']:.1%})")
+    else:
+        summary = run_prescreen_abstracts(Path(args.run), Path(args.abstracts), load_scope(), load_prescreen())
+        print(f"In scope: {summary['in_scope']:,} · with abstract: {summary['with_abstract']:,} · "
+              f"passed: {summary['passed']:,} ({summary['pass_rate']:.1%})")
     for cls, c in summary["by_class"].items():
-        print(f"  {cls}: {c.get('passed', 0):,} of {c['total']:,}")
+        print(f"  {cls}: {c.get('passed', 0):,} of {c['total']:,} ({c.get('passed', 0) / c['total']:.1%})")
     print("By constraint type:", ", ".join(f"{t} {n:,}" for t, n in summary["by_type"].items()))
     return 0
 
@@ -109,6 +125,138 @@ def cmd_sample(args: argparse.Namespace) -> int:
                        load_scope(), load_prescreen(), n=args.n, seed=args.seed)
     print(sample_summary(rows))
     print(f"Written to {Path(args.run) / 'sample'}")
+    return 0
+
+
+def cmd_judge(args: argparse.Namespace) -> int:
+    import random
+    from .judge import OllamaClient, check_model, judge_patents, load_judge_config
+    from .text import load_text
+
+    cfg = load_judge_config()
+    client = OllamaClient(cfg.url, cfg.timeout)
+    check_model(client, cfg)
+    run = Path(args.run)
+    cands = [json.loads(l) for l in (run / "prescreen_hits.jsonl").read_text().splitlines() if l.strip()]
+    if args.n and args.n < len(cands):
+        rng = random.Random(args.seed)
+        by_year: dict[int, list] = {}
+        for c in cands:
+            by_year.setdefault(c["grant_year"], []).append(c)
+        years = sorted(by_year)
+        picked = []
+        for i, y in enumerate(years):
+            quota = args.n // len(years) + (1 if i < args.n % len(years) else 0)
+            picked += rng.sample(by_year[y], min(quota, len(by_year[y])))
+        cands = picked
+    titles = load_text(Path(args.titles), "title", only={c["patent"] for c in cands}) if args.titles else {}
+
+    def progress(done, total):
+        print(f"\rJudged {done:,} of {total:,} sentences", end="", file=sys.stderr, flush=True)
+
+    t0 = datetime.now(timezone.utc)
+    results = judge_patents(client, cfg, Path(args.data_dir) / "cache" / "judge", cands, titles,
+                            workers=args.workers, progress=progress)
+    secs = (datetime.now(timezone.utc) - t0).total_seconds()
+    print(file=sys.stderr)
+
+    out = run / "judge"
+    out.mkdir(exist_ok=True)
+    with (out / "judgments.jsonl").open("w") as f:
+        for r in results:
+            f.write(json.dumps(r) + "\n")
+    js = [j for r in results for j in r["judgments"]]
+    fresh = [j for j in js if not j.get("cached") and j["verdict"] != "error"]
+    summary = {
+        "model": cfg.model, "model_digest": cfg.digest, "prompt_version": cfg.prompt_version,
+        "patents": len(results), "patents_passed": sum(r["passed"] for r in results),
+        "sentences": len(js), "yes": sum(j["verdict"] == "yes" for j in js),
+        "errors": sum(j["verdict"] == "error" for j in js),
+        "seconds_total": round(secs), "seconds_per_sentence": round(sum(j["seconds"] for j in fresh) / len(fresh), 2) if fresh else None,
+    }
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    lines = ["# Local-model judgments", ""]
+    for r in sorted(results, key=lambda r: (not r["passed"], r["grant_year"], r["patent"])):
+        lines.append(f"## {'PASS' if r['passed'] else 'drop'} · {r['patent']} ({r['grant_year']}, {r['class']}) {r['title']}")
+        lines.append("")
+        for j in r["judgments"]:
+            what = f" — {j['what_was_limited']}" if j["what_was_limited"] else ""
+            lines.append(f"- **{j['verdict']}** [{j['type']}]{what}: {j['sentence']}")
+            lines.append(f"  - _{j['reason']}_")
+        lines.append("")
+    (out / "review.md").write_text("\n".join(lines))
+    print(json.dumps(summary, indent=2))
+    print(f"Written to {out}")
+    return 0
+
+
+def _passed(run: Path) -> list[dict]:
+    rows = [json.loads(l) for l in (run / "judge" / "judgments.jsonl").read_text().splitlines() if l.strip()]
+    return [r for r in rows if r["passed"]]
+
+
+def cmd_plain(args: argparse.Namespace) -> int:
+    from .judge import OllamaClient, check_model, load_judge_config
+    from .plain import run_plain
+    from .text import load_text
+
+    cfg = load_judge_config()
+    client = OllamaClient(cfg.url, cfg.timeout)
+    check_model(client, cfg)
+    run = Path(args.run)
+    rows = _passed(run)
+    ids = {r["patent"] for r in rows}
+    print("Loading abstracts…", file=sys.stderr)
+    abstracts = load_text(Path(args.abstracts), "abstract", only=ids)
+    (run / "judge" / "abstracts.json").write_text(json.dumps(abstracts))
+
+    def progress(done, total):
+        print(f"\rWrote {done:,} of {total:,}", end="", file=sys.stderr, flush=True)
+
+    out = run_plain(client, cfg, Path(args.data_dir) / "cache" / "plain", [r["patent"] for r in rows],
+                    {r["patent"]: r["title"] for r in rows}, abstracts, progress)
+    print(file=sys.stderr)
+    (run / "judge" / "plain.json").write_text(json.dumps(out, indent=1))
+    print(f"{sum(bool(v['plain_title']) for v in out.values()):,} of {len(out):,} got a plain title")
+    return 0
+
+
+def cmd_owners(args: argparse.Namespace) -> int:
+    from .owners import read_lapsed, scan_assignees
+    from .text import open_table
+
+    run, path = Path(args.run), Path(args.assignees)
+    print("Recording the source checksum…", file=sys.stderr)
+    record_snapshot("assignee", path, Path(args.data_dir))
+    lapsed, window = read_lapsed(run / "lapsed.csv")
+    ideas = {r["patent"] for r in _passed(run)}
+    print(f"Reading owners ({len(lapsed):,} lapsed patents in the window)…", file=sys.stderr)
+    with open_table(path) as f:
+        out = scan_assignees(f, lapsed, window, ideas)
+    (run / "owners").mkdir(exist_ok=True)
+    (run / "owners" / "owners.json").write_text(json.dumps(out["owners"], indent=1))
+    (run / "owners" / "companies.json").write_text(json.dumps(out["companies"], indent=1))
+    c = out["companies"]
+    print(f"{len(out['owners']):,} of {len(ideas):,} ideas have an owner on record; "
+          f"{len(c['top']):,} companies with 200+ patents in {c['window'][0]}-{c['window'][1]}")
+    for t in c["top"][:10]:
+        print(f"  {t['name']}: let go {t['let_go']:,} of {t['patents']:,} ({t['share']:.0%})")
+    return 0
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    from .build import build_dataset
+
+    out = build_dataset(Path(args.run), Path(args.out))
+    print(json.dumps(out, indent=2))
+    return 0
+
+
+def cmd_site(args: argparse.Namespace) -> int:
+    from .site import build_site
+
+    n = build_site(Path(args.dataset), Path(args.out))
+    print(f"Wrote {n:,} pages to {args.out}")
     return 0
 
 
@@ -129,7 +277,8 @@ def main(argv: list[str] | None = None) -> int:
 
     pr = sub.add_parser("prescreen", help="keyword pre-screen over in-scope abstracts")
     pr.add_argument("--run", required=True, help="spike run directory (has in_scope.csv)")
-    pr.add_argument("--abstracts", required=True, help="g_patent_abstract table (.tsv or .zip)")
+    pr.add_argument("--abstracts", help="g_patent_abstract table (.tsv or .zip)")
+    pr.add_argument("--desc", action="append", help="g_detail_desc_text_YYYY (repeatable)")
     pr.set_defaults(func=cmd_prescreen)
 
     sa = sub.add_parser("sample", help="draw the full-text sample and check it")
@@ -140,6 +289,37 @@ def main(argv: list[str] | None = None) -> int:
     sa.add_argument("--n", type=int, default=100)
     sa.add_argument("--seed", type=int, default=1)
     sa.set_defaults(func=cmd_sample)
+
+    jd = sub.add_parser("judge", help="local-model judge of pre-screen sentences (free, offline)")
+    jd.add_argument("--run", required=True)
+    jd.add_argument("--titles", help="g_patent table, for titles")
+    jd.add_argument("--n", type=int, help="judge a year-balanced random subset of N patents")
+    jd.add_argument("--seed", type=int, default=1)
+    jd.add_argument("--workers", type=int, default=1)
+    jd.add_argument("--data-dir", default="data")
+    jd.set_defaults(func=cmd_judge)
+
+    pl = sub.add_parser("plain", help="plain-language titles for kept patents (free local model)")
+    pl.add_argument("--run", required=True)
+    pl.add_argument("--abstracts", required=True, help="g_patent_abstract table")
+    pl.add_argument("--data-dir", default="data")
+    pl.set_defaults(func=cmd_plain)
+
+    ow = sub.add_parser("owners", help="patent owners and which companies let patents go (PatentsView assignees)")
+    ow.add_argument("--run", required=True)
+    ow.add_argument("--assignees", required=True, help="g_assignee_disambiguated table (.tsv or .zip)")
+    ow.add_argument("--data-dir", default="data")
+    ow.set_defaults(func=cmd_owners)
+
+    bd = sub.add_parser("build", help="map to curves, score, and write the dataset (P6-P8)")
+    bd.add_argument("--run", required=True)
+    bd.add_argument("--out", default="dataset")
+    bd.set_defaults(func=cmd_build)
+
+    st = sub.add_parser("site", help="generate the static website from the dataset (P11)")
+    st.add_argument("--dataset", default="dataset")
+    st.add_argument("--out", default="site")
+    st.set_defaults(func=cmd_site)
 
     args = ap.parse_args(argv)
     return args.func(args)

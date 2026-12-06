@@ -75,6 +75,58 @@ def run_prescreen_abstracts(run_dir: Path, abstracts: Path, scope: Scope, cfg: P
     return summary
 
 
+# --- pre-screen over full descriptions ----------------------------------------------
+
+def run_prescreen_descriptions(run_dir: Path, desc_files: list[Path], scope: Scope, cfg: PrescreenConfig) -> dict:
+    """Screen every in-scope patent found in the given description files.
+
+    Writes prescreen_desc.csv (one row per patent) and prescreen_hits.jsonl
+    (matched sentences for every patent that passed: the golden-set candidate pool).
+    """
+    classes = read_in_scope(run_dir, scope)
+    years = read_grant_years(run_dir, set(classes))
+    by_year = defaultdict(Counter)
+    by_class = defaultdict(Counter)
+    by_type = Counter()
+    with (run_dir / "prescreen_desc.csv").open("w", newline="") as out, \
+         (run_dir / "prescreen_hits.jsonl").open("w") as hits_out:
+        w = csv.writer(out)
+        w.writerow(["patent", "grant_year", "class", "text_ok", "passed", "types", "hits"])
+        for path in desc_files:
+            with open_table(path) as f:
+                for pid, text in iter_text(f, "description", only=set(classes)):
+                    q = text_quality(text)
+                    r = screen(pid, text, cfg) if q.ok else ScreenResult(pid)
+                    yr, cls = years.get(pid, 0), classes[pid]
+                    for c in (by_year[yr], by_class[cls]):
+                        c["total"] += 1
+                        c["text_ok"] += q.ok
+                        c["passed"] += r.passed
+                    if r.passed:
+                        by_type.update(t for t in r.types if t in cfg.scored)
+                        hits_out.write(json.dumps({
+                            "patent": pid, "grant_year": yr, "class": cls, "types": r.types,
+                            "hits": [{"type": h.type, "sentence": h.sentence} for h in r.hits],
+                        }) + "\n")
+                    w.writerow([pid, yr, cls, "Y" if q.ok else "N", "Y" if r.passed else "N",
+                                "|".join(r.types), len(r.hits)])
+    total = sum(c["total"] for c in by_year.values())
+    passed = sum(c["passed"] for c in by_year.values())
+    summary = {
+        "prescreen_version": cfg.version,
+        "files": [p.name for p in desc_files],
+        "screened": total,
+        "text_ok": sum(c["text_ok"] for c in by_year.values()),
+        "passed": passed,
+        "pass_rate": round(passed / total, 4) if total else 0,
+        "by_year": {str(k): dict(v) for k, v in sorted(by_year.items())},
+        "by_class": {k: dict(v) for k, v in sorted(by_class.items())},
+        "by_type": dict(by_type.most_common()),
+    }
+    (run_dir / "prescreen_desc.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
 # --- full-text sample -------------------------------------------------------------
 
 @dataclass

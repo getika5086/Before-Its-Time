@@ -2,7 +2,7 @@
 
 **Lapsed Patents v1** · Nov 26, 2026 (revised Nov 28, 2026 after engineering review) · Author: @Gem · Status: Draft, revised after EM review
 
-> **Revision note:** Sections marked *(EM review)* were added or changed in the engineering review. The full list of changes and the reasons for them is in [Engineering review changes](#engineering-review-changes) at the end. A second revision the same day reshaped the website for a general audience; see [Website simplification changes](#website-simplification-changes). A third revision on Nov 29, 2026 made v1 a **one-time build** with no scheduled refresh; see [One-time build changes](#one-time-build-changes).
+> **Revision note:** Sections marked *(EM review)* were added or changed in the engineering review. The full list of changes and the reasons for them is in [Engineering review changes](#engineering-review-changes) at the end. A second revision the same day reshaped the website for a general audience; see [Website simplification changes](#website-simplification-changes). A third revision on Nov 29, 2026 made v1 a **one-time build** with no scheduled refresh; see [One-time build changes](#one-time-build-changes). A fourth revision the same day made the build **no-cost** (no paid AI calls) and fixed a strict definition of "held back"; see [No-cost build changes](#no-cost-build-changes). A fifth revision on Nov 30, 2026 **removed the accuracy checks**: the free local filter's result is published as is; see [Simplified build changes](#simplified-build-changes).
 
 ## Executive summary
 
@@ -64,6 +64,19 @@ v1 covers US utility patents that expired for failure to pay maintenance fees, i
 - **Constraint types recorded but not scored in v1:** market readiness, regulation and business model. They have no clean public curve to check against.
 - **Launch target:** 100–300 published entries that pass every quality gate. This is a target, not a quota; the gates decide.
 
+### What counts as "held back" *(decided Nov 29, 2026: strict definition)*
+
+A patent qualifies only if its own text says that something about the technology available at the time (a part's cost, size or weight, power or battery, computing speed, memory or storage, bandwidth or range) **was a barrier to building, selling or using a product**, of a kind that better or cheaper technology could later remove.
+
+It does **not** qualify when the text only:
+
+- names a cost or burden the invention works around, avoids or schedules ("this step is computationally expensive, so it runs at night");
+- describes a design choice, a fit between parts, or a plain property of a signal or component;
+- picks a cheaper part instead ("an expensive chip; a cheaper part would do");
+- states a general truth about a field ("video encoding is computationally intensive").
+
+The site takes the patent at its word: the quote is the patent's own text, and the question is only whether the sentence *says* the technology held something back, not whether that was true. A broader reading (any stated cost or compute burden) was considered and rejected: it would multiply entries but weaken the stories and the site's promise.
+
 ## Data sources
 
 Four free public sources cover v1. The USPTO maintenance fee file is the backbone; everything else enriches it.
@@ -92,12 +105,12 @@ Only the extract and write steps use an LLM to generate content; G3 and G7 also 
 | P1 | Ingest | Read the maintenance fee file in the source snapshot and record its checksum and file date. Select patents whose most recent event is expiry for non-payment, with no later reinstatement. The file is cumulative, so one file holds every event since 1981. |
 | P2 | Filter | Keep only patents in the in-scope CPC classes and grant years. |
 | P3 | Enrich | Fetch title, abstract, CPC class, assignee and citations (PatentsView), plus full description and claims (BigQuery). *(EM review)* Cache fetched text per patent with source and retrieval date; never re-fetch a patent already cached. Apply the text quality check above. |
-| P4 | Pre-screen | Cheap keyword and embedding filter for constraint language ("cost-prohibitive", "power consumption", "battery life", "processing requirements"). Drop patents with no stated constraints. *(EM review)* Pre-screen recall is measured against the golden set; the target is that it drops no more than 10% of golden-set patents that do have stated constraints. |
-| P5 | Extract | An LLM pulls out a structured record: what the invention does, the problem it solves, and each stated constraint with its type, a verbatim quote and any number or unit given. *(EM review)* Uses a pinned model ID, temperature 0, schema-constrained structured output, and a versioned prompt. Patent text is treated as untrusted data, not instructions. Output is cached by (patent, text hash, model ID, prompt version). |
+| P4 | Pre-screen | Cheap keyword filter (no embeddings in v1) for constraint language ("cost-prohibitive", "power consumption", "battery life", "processing requirements"). Drop patents with no stated constraints. *(EM review)* Pre-screen recall is measured against the golden set; the target is that it drops no more than 10% of golden-set patents that do have stated constraints. |
+| P5 | Extract | *(Revised Nov 30, 2026: one pass only. S1 decides; S2 is removed. See [Simplified build changes](#simplified-build-changes).)* *(Revised Nov 29, 2026: no paid AI.)* Two passes over the sentences P4 flagged, not the whole patent: **S1**, a small free local model (Llama 3.2 3B through Ollama, pinned by digest) keeps sentences that might state a limit, tuned to miss none; **S2**, a strict pass applying the definition above, by a larger free local model or by Claude in an interactive session (open question). Quotes are copied from the source, so they match by construction. *Original text:* An LLM pulls out a structured record: what the invention does, the problem it solves, and each stated constraint with its type, a verbatim quote and any number or unit given. *(EM review)* Uses a pinned model ID, temperature 0, schema-constrained structured output, and a versioned prompt. Patent text is treated as untrusted data, not instructions. Output is cached by (patent, text hash, model ID, prompt version). |
 | P6 | Map to curves | Each constraint is matched to a curve in a fixed **constraint registry** (for example battery $/kWh, PV $/W, compute cost) or marked "not checkable yet". *(EM review)* The LLM may only choose from the closed list of registry curve IDs (or "none"); the choice is then checked by G4. |
 | P7 | Compare | Deterministic code, not an LLM, compares the curve value in the **baseline year** with the **latest available value** and computes the change (for example a 20x drop). *(EM review)* Baseline year is the patent's earliest priority/filing year, not its grant year: the constraint was written when the application was drafted, and grant can be 2–5 years later. Both values must use the same unit and price basis (for example constant 2024 US$). Numbers quoted from the patent text are shown as quoted and are never compared directly to an inflation-adjusted curve. |
 | P8 | Score | A **revival signal** from the share of checkable constraints that cleared their threshold, plus how much they moved. The formula is published. *(EM review)* "Cleared" is defined per curve in the registry (for example a 10x improvement in the curve's good direction), not one global number. The formula is versioned; a formula change re-scores every entry and is noted in the release changelog. |
-| P9 | Write | An LLM writes the obituary text using only fields from the record. No new facts allowed. *(EM review)* Pinned model, versioned prompt, output cached like P5. |
+| P9 | Write | *(Revised Nov 29, 2026.)* Idea pages are filled from fixed templates and record fields (title, abstract, quote, curve values). Any AI-assisted wording is done locally or in session, never through a paid API, and still passes G7's code checks and G8. *Original text:* An LLM writes the obituary text using only fields from the record. No new facts allowed. *(EM review)* Pinned model, versioned prompt, output cached like P5. |
 | P10 | Gate | Run every quality gate (next section). Entries that fail are held out of the published set and logged with a reason. |
 | P11 | Publish | Write the dataset (JSON + CSV), build the static site, and deploy. The release is tagged with the data version and the snapshot date. *(EM review)* Publish only runs if every build-level release gate (R1, R4) passes; otherwise nothing is published and the gate report says why. |
 
@@ -137,19 +150,22 @@ No person checks individual entries before they publish, so every entry must pas
 | --- | --- | --- |
 | G1 Schema | Record is complete and well-formed | JSON schema validation |
 | G2 Grounding | Every constraint quote really appears in the patent text | Substring match against the source text after a fixed, published normalization (Unicode NFKC, quote and dash folding, whitespace collapse, rejoining hyphenated line breaks). No fuzzy matching beyond that; any miss fails the entry. *(EM review: normalization added; exact match on raw OCR text would fail correct quotes.)* |
-| G3 Independent verification | Extraction is correct and not overstated | A second LLM pass re-reads the patent and accepts or rejects each constraint. *(EM review)* The verifier must be from a different model family than the extractor, so errors are less correlated, and it sees the patent text and the claimed constraint, not the extractor's reasoning. Rejection of any **scored** constraint fails the entry; a rejected unscored constraint is dropped from the record. |
+| G3 Independent verification | Extraction is correct and not overstated | *(Removed Nov 30, 2026.)* *(Revised Nov 29, 2026: replaced by S2 plus the owner's approval of the final shortlist.)* A second LLM pass re-reads the patent and accepts or rejects each constraint. *(EM review)* The verifier must be from a different model family than the extractor, so errors are less correlated, and it sees the patent text and the claimed constraint, not the extractor's reasoning. Rejection of any **scored** constraint fails the entry; a rejected unscored constraint is dropped from the record. |
 | G4 Curve fit | The constraint really matches the curve it's mapped to | Registry match must clear a similarity threshold, and units must agree. *(EM review)* Units are compared after conversion through a fixed unit table (for example Wh ↔ kWh); unknown units fail. |
 | G5 Numeric sanity | Comparisons are real | Code checks that curve data covers the baseline year and that the latest data point is no more than 3 years before the run date; no extrapolation. *(EM review: was "the current year", which would fail every entry because curves lag by one to two years.)* |
 | G6 Lapse status | Patent was still lapsed on the snapshot date | Checked against the snapshot's maintenance fee file; reinstated patents are excluded. The site shows the data date, since a patent can be reinstated after it |
-| G7 Writing faithfulness | The obituary adds no facts | A judge pass checks every claim in the text against the record fields. *(EM review)* Every number in the obituary must also match a record field exactly (checked by code, not only by the judge). |
+| G7 Writing faithfulness | The obituary adds no facts | *(Revised Nov 29, 2026: code checks only — every number and quote must match a record field; no AI judge.)* A judge pass checks every claim in the text against the record fields. *(EM review)* Every number in the obituary must also match a record field exactly (checked by code, not only by the judge). |
 | G8 Claim language | No overclaiming | Banned phrases ("free to use", "will work", "guaranteed") cause a failure; the required disclaimer must be present. *(EM review)* The banned-phrase list is a versioned file; the disclaimer is inserted by the site template, not the LLM, and G8 checks it in the built page. |
-| G9 Confidence floor | Overall confidence is high enough | Publish only if combined confidence meets the threshold. *(EM review)* Combined confidence is computed from measurable signals (G3 agreement, G4 similarity scores, number of checkable constraints, text quality score), not from the LLM's own stated confidence, which is poorly calibrated. The formula and threshold are set on the golden set to hit a target precision (proposed: ≥ 95% of published entries correct on the held-out golden set). |
+| G9 Confidence floor | Overall confidence is high enough | *(Removed Nov 30, 2026: no golden set to set a threshold from.)* Publish only if combined confidence meets the threshold. *(EM review)* Combined confidence is computed from measurable signals (G3 agreement, G4 similarity scores, number of checkable constraints, text quality score), not from the LLM's own stated confidence, which is poorly calibrated. The formula and threshold are set on the golden set to hit a target precision (proposed: ≥ 95% of published entries correct on the held-out golden set). |
 
 ### Golden set *(EM review: changed from an open question to a requirement)*
 
+> *Removed Nov 30, 2026.* No golden set is built and no accuracy is measured. The 40-patent pilot in `golden/pilot1.json` is kept only as a record. The text below is the earlier plan.
+
 Thresholds for G3, G4, G9 and P4 cannot be set without labeled data, and prompt or model changes cannot be checked for regressions without it. v1 therefore requires a one-time golden set:
 
-- About 150 patents across the in-scope classes, labeled by the author: stated constraints with quotes, correct curve mapping, and whether the entry should publish.
+- *(Revised Nov 29, 2026.)* Drawn mostly from P4 hits, since real cases are only about 1% of in-scope patents, plus a random slice of non-hits to measure what P4 misses. Labeled by Claude in an interactive session against the strict definition; the owner reviews disagreements between Claude and the automated passes, and the final shortlist. Pilot of 40 patents in `golden/pilot1.json`.
+- *Original text:* About 150 patents across the in-scope classes, labeled by the author: stated constraints with quotes, correct curve mapping, and whether the entry should publish.
 - Split into a calibration half (to set thresholds) and a held-out half (to report precision and recall). The held-out half is never used for tuning.
 - This is the only manual labeling step. It is done once for calibration, with a small top-up when a new class or curve is added, not per published entry.
 
@@ -159,7 +175,7 @@ Per-entry gates can't catch a bad build (a prompt or rule regression, a damaged 
 
 | Gate | Blocks publish when |
 | --- | --- |
-| R1 Golden-set precision | Precision on the held-out golden set falls below the target |
+| ~~R1 Golden-set precision~~ *(removed Nov 30, 2026)* | Precision on the held-out golden set falls below the target |
 | R4 Source health | Any source file is missing, fails its recorded checksum, or has more than 0.1% unparseable lines |
 
 R2 (pass-rate shift between runs) and R3 (churn between releases) were removed: both compared against a previous run, and there is only one. An override requires a commit to the build config that names the gate and the reason, so it shows in the release log.
@@ -232,7 +248,7 @@ Each idea has a stable URL based on its patent number, plus share images (Open G
 
 ## Non-functional requirements
 
-- **Cost:** hosting under $5 a month, ideally free (GitHub Pages or Vercel). Each full pipeline run has an LLM budget cap set in config; when it's reached, the run behaves as described in [Run model](#run-model-state-and-cost-control-em-review).
+- **Cost *(revised Nov 29, 2026)*:** hosting under $5 a month, ideally free (GitHub Pages or Vercel). **No paid AI calls:** all AI runs on free local models on the maintainer's machine or in an interactive Claude session. The LLM budget cap in [Run model](#run-model-state-and-cost-control-em-review) does not apply.
 - **Reproducibility *(EM review: reworded)*:** the build logs the source file versions, model IDs, prompt versions, registry and formula versions, and gate thresholds. LLM output is not guaranteed to be identical between calls, so the guarantee is: **given the cached LLM outputs and source snapshots for a release, rebuilding the dataset and site gives the same published set.** Everything after P5 and P9 is deterministic.
 - **Model lifecycle *(EM review)*:** pinned model IDs will be retired by providers. Changing a model or prompt is a pull request that must pass the golden-set evaluation (R1) before it is used in a run, and the release changelog records it.
 - **Refresh *(revised Nov 29, 2026)*:** none. v1 is built once from the source snapshot and curve data downloaded before launch. Every public page shows the data date.
@@ -265,7 +281,7 @@ At 90 days after launch, success means the published data is trustworthy first, 
 | Metric | Target at 90 days | Why it matters |
 | --- | --- | --- |
 | Valid reported errors per 100 published entries | Under 2 | The main stand-in for accuracy when nobody reviews entries before they publish. Validity is set by weekly maintainer triage. |
-| Held-out golden-set precision *(EM review)* | ≥ 95% | A direct accuracy measure that doesn't depend on readers reporting errors |
+| ~~Held-out golden-set precision~~ *(removed Nov 30, 2026)* | ≥ 95% | A direct accuracy measure that doesn't depend on readers reporting errors |
 | Published entries | 100–300 | Enough to browse and run stats on |
 | Agreement between the two verification models (G3) | Tracked and published; target set after the first run | Early warning of extraction drift |
 | Monthly unique visitors | Set after the first month | Measures reach |
@@ -282,7 +298,8 @@ At 90 days after launch, success means the published data is trustworthy first, 
 | Patent is reinstated after the snapshot date | Entry becomes inaccurate | Pages show the data date; the disclaimer and "Before you build" checklist tell readers to check status; a reported reinstatement is withdrawn as a tombstone, URL kept |
 | Constraint stated in the patent isn't the real reason it lapsed | Misleading cause of death | Label it "stated constraint", never "reason it died"; most lapses are business decisions, and the copy says so |
 | A source file is damaged or misread | Wrong or missing entries | Source files kept with checksums; R4 blocks publish on a bad source |
-| LLM costs balloon | Budget overrun | Cheap pre-screen (P4) before any LLM call; caching so re-runs during tuning cost nothing; batch API; budget cap |
+| LLM costs balloon | Budget overrun | *(Resolved Nov 29, 2026: no paid AI calls.)* Local models only; caching so re-runs cost no time |
+| Small local model is unreliable *(Nov 29, 2026)* | Wrong entries, or real ones missed | **Accepted Nov 30, 2026.** S1's result is published as is. From the pilot, expect about 1 in 3 published entries to meet the strict definition; the rest show a real complaint in the patent that is weaker than a true barrier |
 | Naming inventors or assignees | Unwanted attention for individuals | Show the names exactly as on the public record, with no commentary on them; obituary text never blames people |
 | Report link used to take down entries in bulk *(EM review)* | Good entries disappear | Reports never hold an entry automatically; the maintainer decides |
 | Prompt injection via patent text or issue text *(EM review)* | Model output is steered | Patent text passed as data with schema-constrained output and grounding gates; issue text never reaches the model |
@@ -306,7 +323,8 @@ Each phase ends with a gate; dates to be set after the engineering review.
 - [ ] Which maintenance fee event codes mean expiry for non-payment, and which mean reinstatement? Confirm against the USPTO data dictionary. *(Answered in M1.)*
 - [ ] Are the Google Patents BigQuery tables still refreshed after the examples repo was archived in April 2026? If not, is USPTO full-text bulk XML the replacement?
 - [ ] What are PatentsView PatentSearch API rate limits, and can a full run stay within them, or should we use bulk downloads? *(Default: bulk downloads if a full run would take more than a few hours.)*
-- [ ] Which two models do G3 independent verification? *(Constraint added: different model families.)* The G9 threshold is no longer an open question: it is set from the golden set.
+- [x] ~~Which two models do G3 independent verification?~~ **Superseded Nov 29, 2026:** no paid AI; G3 is replaced by S2 and the owner's shortlist approval. The G9 threshold is set from the golden set.
+- [x] **Resolved Nov 30, 2026: no S2.** ~~*(New, Nov 29, 2026)* Who runs S2, the strict pass: a larger free local model (for example a 7–8B model, ~4.7 GB download, about 3× slower) or Claude in an interactive session (no API cost, uses the Claude plan)? Decide from S1's pass count on all candidates.~~
 - [ ] Is there a public source for sensor and component price curves, or do we hold that constraint type back from v1?
 - [x] ~~Should we build a one-time "golden set" of labeled entries to calibrate the gates?~~ **Resolved: yes, required.** See [Golden set](#golden-set-em-review-changed-from-an-open-question-to-a-requirement).
 - [ ] Static site stack: Astro, Next.js static export, or plain HTML generated by a script? *(EM recommendation: Astro or a plain generator script; the site is content-only, and either produces pure static output with a built-in path to a static search index. Next.js static export adds weight for no v1 benefit.)*
@@ -375,3 +393,38 @@ Third revision, Nov 29, 2026: v1 is built once, from the latest data available b
 | 7 | Budget cap carried leftover patents to the next run | Leftover patents are listed and not published |
 | 8 | M5 exit needed one monthly re-run | M5 exit needs R1 and R4 passing on the final build |
 | 9 | Where AI may run was implicit | Confirmed: AI (P5, P9, G3, G7) runs only inside the one-time build. The website makes no AI calls. |
+
+## No-cost build changes
+
+Fourth revision, Nov 29, 2026: the build makes no paid AI calls, and "held back" has a strict definition (see [What counts as "held back"](#what-counts-as-held-back-decided-nov-29-2026-strict-definition)).
+
+| # | Was | Now |
+| --- | --- | --- |
+| 1 | P5: a paid LLM reads each whole patent | S1: a free local model (Llama 3.2 3B via Ollama) screens only the P4 sentences; S2: a strict pass by a larger free local model or Claude in session (open question) |
+| 2 | G3: a second paid model from another family | Replaced by S2 plus the owner's approval of the final shortlist |
+| 3 | P9: a paid LLM writes each story | Templates from record fields; any AI wording done locally or in session |
+| 4 | G7: an AI judge plus number checks | Code checks only |
+| 5 | Golden set labeled entirely by the author | Labeled by Claude in session; the owner reviews disagreements and the shortlist |
+| 6 | LLM budget cap and cost per 1,000 patents | Not needed; the measure is run time (pilot: about 2.4 s per sentence on an 8 GB Mac) |
+| 7 | "Held back" undefined; a broad reading was possible | Strict definition: the text must say the technology was a barrier to a product |
+| 8 | No-manual-review principle | Relaxed at one point: the owner approves the final shortlist (100–300 entries), not individual sentences |
+
+**Pilot results (40 patents, 65 sentences, strict labels):** S1 with prompt v1 caught 10 of 11 real limits at 24% precision; with prompt v2, 11 of 11 at 35% precision.
+
+## Simplified build changes
+
+Fifth revision, Nov 30, 2026: the owner decided the extra checking costs more time than it is worth. The free local filter (S1) decides what is published.
+
+| # | Was | Now |
+| --- | --- | --- |
+| 1 | S2: a strict second pass over S1's results | Removed |
+| 2 | Owner approves the final shortlist | Removed; no manual review step at all |
+| 3 | Golden set of about 150 labeled patents; R1 precision gate; ≥ 95% precision target | Removed; the 40-patent pilot is kept as a record only |
+| 4 | G3 verification and G9 confidence floor | Removed |
+| 5 | Strict definition enforced by S2 | The definition stays in S1's prompt; it is not checked afterwards |
+
+Automatic code checks that take no one's time stay: source file checksums (R4), quotes copied from the patent text (G2), and the unit tests.
+
+**First full run (Nov 30, 2026):** 1,807 keyword candidates from 1999 and 2013; S1 kept 1,090 (1,429 of 2,801 sentences said yes), in 89 minutes on an 8 GB Mac.
+
+**Build status (Nov 30, 2026):** P6-P11 are built. 9 trend curves in `config/curves.json` (6 from Our World in Data or hand-entered from cited papers, marked approximate where so); keyword rules match each limit to a curve; readiness uses the filing year as baseline, ≥ 10× for Ready now and ≥ 2× for Getting closer. Plain titles come from the same free local model. The static site (W1-W7) is generated by `bit site`. Owner on record is not shown, since the assignee table isn't in the snapshot. "Report a mistake" shows a holding message until a contact link is set in `config/site.json`.

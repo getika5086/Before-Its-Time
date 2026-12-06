@@ -1,0 +1,864 @@
+[
+ {
+  "patent": "5922491",
+  "grant_year": 1999,
+  "class": "H01M",
+  "title": "Secondary battery",
+  "sentences": [
+   {
+    "text": "The present invention can be applied to power sources for apparatus having large power consumption such as high performance personal computers, electric automobiles which requires a high power, power sources for electric power storage, etc.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5887989",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Low cost digital printer",
+  "sentences": [
+   {
+    "text": "Manufacturing costs are kept down, since printer 30 can be constructed without or with fewer relatively expensive memory devices.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5943670",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "System and method for categorizing objects in combined categories",
+  "sentences": [
+   {
+    "text": "This too would be computationally expensive (since the mixed feature-sets would have to be generated, and then comparisons performed), and it would still not be known how to weight the component categories.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "5870426",
+  "grant_year": 1999,
+  "class": "H04W",
+  "title": "Grouping of spread spectrum acknowledgement pagers to minimize transmission collisions",
+  "sentences": [
+   {
+    "text": "That is, frequency changes are within a certain limited bandwidth are desired for ease of decoding at the reverse paging terminal.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "unsure"
+   },
+   {
+    "text": "For example, high accuracy crystals to transmit the narrow bandwidth frequencies used for the frequency hopped transmissions are available with an accuracy of three parts per million.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no",
+    "user": "unsure"
+   },
+   {
+    "text": "Preferably, the frequency hops are all performed within a limited bandwidth so that the hops all occur within frequencies in the band serviced by a particular converter 1102.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "unsure"
+   },
+   {
+    "text": "The 9.6 MHz reference frequency is a very narrow bandwidth on the order of 10 hertz in order to preserve the clean phase noise skirt of the VTCXO.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "unsure"
+   },
+   {
+    "text": "Since the frequencies of interest have already been located using the Fast Fourier Transform across a broad spectrum, the Discrete Fourier Transform, which typically requires much more processing power than an FFT, is used on a narrow bandwidth.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "unsure"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "no"
+  }
+ },
+ {
+  "patent": "5876351",
+  "grant_year": 1999,
+  "class": "A61B",
+  "title": "Portable modular diagnostic medical device",
+  "sentences": [
+   {
+    "text": "It is believed that this is a relatively expensive circuit.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "However, it is believed that the Maxim 160 is a relatively expensive component, and that a less costly part would suffice.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "Much of the savings associated with the device is based on the fact that a mass-produced platform, the NINTENDO GAMEBOY device, containing many of what are usually expensive components (screen, CPU, RAM, etc.), is utilized.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5991831",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "High speed serial communications link for desktop computer peripherals",
+  "sentences": [
+   {
+    "text": "(The SBUS and I/OSIMM are provided in the processor cabinet, for example, as manufactured by Sun Microsystems.) This enables testing and low bandwidth communications (e.g., keyboard, mouse, audio) to be implemented over the SBUS 115, while the higher bandwidth channels used by displays and video cameras are accessed using the I/OSIMM 120.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "unsure"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "no"
+  }
+ },
+ {
+  "patent": "5878369",
+  "grant_year": 1999,
+  "class": "G01S",
+  "title": "Golf course yardage and information system",
+  "sentences": [
+   {
+    "text": "Spread spectrum requires special digital signal processing which is computationally intensive, and special RF hardware for wide bandwidth operation which is expensive.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "yes"
+  }
+ },
+ {
+  "patent": "5935239",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Parallel mask decoder and method for generating said mask",
+  "sentences": [
+   {
+    "text": "As the number of pipeline stages and the number of functional units increase the cost of mis-prediction is high.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "It would be very expensive in layout area to have 4 targets per 16 bytes of instruction.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "6005916",
+  "grant_year": 1999,
+  "class": "A61B",
+  "title": "Apparatus and method for imaging with wavefields using inverse scattering techniques",
+  "sentences": [
+   {
+    "text": "The actual computation of the inverse of this operator, which in discrete form is represented as a matrix would be computationally very expensive.",
+    "claude": "unsure",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "As before the actual computation of this inverse operator is computationally prohibitive.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "In FIG. 5A, oscillator 128 has been replaced by waveform generator 129 that can produce repetitive narrow bandwidth signals or a wide bandwidth signal.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   },
+   {
+    "text": "The highest frequency must be such that the acoustic signal may be propagated through the object without being absorbed to such an extent as to render detection of the scattered signal impossible or impractical.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "As before if this tolerance is exceeded the loop just described, is repeated until such time as either the tolerance is satisfied or the maximum number of iterations of this loop has been exceeded.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "unsure"
+  }
+ },
+ {
+  "patent": "5870619",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Array processor with asynchronous availability of a next SIMD instruction",
+  "sentences": [
+   {
+    "text": "When performed on a supercomputer it would be very costly.",
+    "claude": "unsure",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "yes"
+   },
+   {
+    "text": "Bandwidth is limited and inter-chip communication drags the system down.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   },
+   {
+    "text": "It will become evident that it is not feasible to package such chips, in such a large number, in anything that must operate in a constrained environment of physical size.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "unsure",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "5980041",
+  "grant_year": 1999,
+  "class": "A61B",
+  "title": "Point of observation tracking device and eye focus measuring device",
+  "sentences": [
+   {
+    "text": "Illumination source 8 directs a narrow bandwidth of light such as that coming from a laser on to the holographic element 12 which generates the image of a bright evenly illuminated interior of a hemisphere 16.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5903892",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Indexing of media content on a network",
+  "sentences": [
+   {
+    "text": "This information is very low bandwidth, and yet encapsulates an extensive processing and computation on the data set.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "The described embodiment provides a method which creates a low bandwidth preview of a panoramic picture.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   },
+   {
+    "text": "If the image is above a fixed resolution, then reduce the picture size again by a factor of two, until it is less than or equal to the fixed resolution. 6) Composite the reconstructed panoramic picture with filmstrip images on the top and bottom of the picture to create a look and feel consistent with the filmstrip images for video sequences. 7) Any of a number of known compression algorithms may be applied to the reconstructed and composited panoramic picture to produce a low bandwidth image preview.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   },
+   {
+    "text": "When the low bandwidth preview (a filmstrip showing select scenes of the video clip) is presented to a user, the position of the mouse that is active when a user clicks within the preview will drive the resulting EMBED tags which are created and then returned from the server.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5867160",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "System and method for task prioritization in computerized graphic interface environments",
+  "sentences": [
+   {
+    "text": "In accordance with an implementation of the invention and its associated window manager, however, a low bandwidth mechanism is provided inasmuch as the window manager is always essentially a go-between between the X server and the application.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5878236",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Method for coupling segments of a bus system",
+  "sentences": [
+   {
+    "text": "In the asynchronous case, any delay resulting from a narrow bandwidth for the transmission on the optical conductor is not significant since the coupling units do not become active again until after completion of the respective transmission.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no",
+    "user": "unsure"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "unsure"
+  }
+ },
+ {
+  "patent": "5956496",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Automated method for circuit optimization",
+  "sentences": [
+   {
+    "text": "Although the propagation delay time at the newly created vertice may be lower, the transistor sizes associated with the vertice may be too large to be practical in the integrated circuit.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "5954057",
+  "grant_year": 1999,
+  "class": "A61B",
+  "title": "Soft tissue suspension clip, clip assembly, emplacement tool and method",
+  "sentences": [
+   {
+    "text": "Shaft 378 is sized so that it will make a close sliding fit within the housing's passageway 370, yet will be too large to fit through slot 376.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   },
+   {
+    "text": "Shafts 478 are sized to make a close sliding fit within the housing passageways 470, yet are too large to fit through slots 476.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5874942",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Sensor data processing",
+  "sentences": [
+   {
+    "text": "The process described also provides resolution enhancement that is particularly effective in difficult environments which suffer from: low sample rates, low transmission rates, low innate resolution, difficult error correction or economic constraints.",
+    "claude": "unsure",
+    "judge_v1": "no",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "5907541",
+  "grant_year": 1999,
+  "class": "H04W",
+  "title": "Architecture for an integrated mobile and fixed telecommunications system including a spacecraft",
+  "sentences": [
+   {
+    "text": "The village terminals are located in remote areas which are sparsely populated, and which are too expensive to connect to a conventional public switched telephone network.",
+    "claude": "unsure",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "unsure"
+  }
+ },
+ {
+  "patent": "5878241",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Partitioning of processing elements in a SIMD/MIMD array processor",
+  "sentences": [
+   {
+    "text": "When performed on a supercomputer it would be very costly.",
+    "claude": "unsure",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   },
+   {
+    "text": "Bandwidth is limited and inter-chip communication drags the system down.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   },
+   {
+    "text": "It will become evident that it is not feasible to package such chips, in such a large number, in anything that must operate in a constrained environment of physical size.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "unsure",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "6000044",
+  "grant_year": 1999,
+  "class": "G06F",
+  "title": "Apparatus for randomly sampling instructions in a processor pipeline",
+  "sentences": [
+   {
+    "text": "However, \"dumping\" the entire pipeline state into sampling registers and buffers could be extremely costly, both in time and space.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8495435",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Dynamic physical memory replacement through address swapping",
+  "sentences": [
+   {
+    "text": "A small storage area within the MSSL148or elsewhere within computer system100may store the transaction address and the result (i.e., the error).",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8370454",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Retrieving a replica of an electronic document in a computer network",
+  "sentences": [
+   {
+    "text": "With regard to the method of depositing a replica, a possible return message can also indicate that the addressed entity should indeed carry a replica, but that insufficient storage is available.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8547940",
+  "grant_year": 2013,
+  "class": "H04W",
+  "title": "OFDM signal transmission method, transmission apparatus, and reception apparatus",
+  "sentences": [
+   {
+    "text": "For the broadcast signal such as a digital television broadcast or digital radio broadcast transmitted with a plurality of programs time-division multiplexed to a single signal received by the antenna49, the bandwidth is limited by the bandpass filter50and interference waves and other undesirable components are removed.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8391541",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Steganographic encoding and detecting for video signals",
+  "sentences": [
+   {
+    "text": "Another possible need is that a conventional communications channel is not available directly or is cost prohibitive, assuming, that is, that a sender of messages can \u201ctransmit\u201d their encoded empirical data somehow.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8429028",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Electronic book having electronic commerce features of recommending products and providing samples",
+  "sentences": [
+   {
+    "text": "Small memory devices such as smart cards, electronic memory cards or PCM CIA cards (personal computer memory card industry association) may also be used to store the data. ii.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8561164",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Computers and microchips with a side protected by an internal hardware firewall and an unprotected side connected to a network",
+  "sentences": [
+   {
+    "text": "If such basic industry standards are adopted at the outset and for the least number of shared microprocessors initially, and if design improvements incorporating greater complexity and more shared microprocessors are phased in gradually overtime on a step by step basis, then conversion to a MetaInternet architecture at all component levels should be relatively easy and inexpensive (whereas an attempt at sudden, massive conversion is hugely difficult and prohibitively expensive).",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8560809",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Residual addition for video software techniques",
+  "sentences": [
+   {
+    "text": "Video encoding and decoding are computationally intensive applications.",
+    "claude": "unsure",
+    "judge_v1": "yes",
+    "judge_v2": "no",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "8554800",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "System, methods and applications for structured document indexing",
+  "sentences": [
+   {
+    "text": "It is noted that, according to an embodiment of the invention, full document segmentation may be computationally expensive and may be executed based on predefined policy, for example:a.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   },
+   {
+    "text": "The full document segmentation may be computationally expensive and may be executed based on predefined policy, for example:a.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "unsure"
+   },
+   {
+    "text": "Without multi-resolution analysis of the document, the naming may be applied per each document node and the amount of the naming content may become too large for practical usage.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "8364148",
+  "grant_year": 2013,
+  "class": "H04W",
+  "title": "Methods and devices for interworking of wireless wide area networks and wireless local area networks or wireless personal area networks",
+  "sentences": [
+   {
+    "text": "Through, for example, insufficient bandwidth on the WWAN, the video and/or graphics resolution may be or become poor.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   },
+   {
+    "text": "The last known coordinate can be latched or maintained by the access terminal until such time as the user exits the building and a GPS functionality and/or other locating means can be utilized to establish the new location.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "unsure"
+  }
+ },
+ {
+  "patent": "8549167",
+  "grant_year": 2013,
+  "class": "H04W",
+  "title": "Just-in-time transcoding of application content",
+  "sentences": [
+   {
+    "text": "By virtue of such computing units being prohibitively expensive, the transcoding principles described herein make use of one or a small set of such higher performance computing units to get an initial spurt of video content converted to the second format (i.e., format compatible with device1024).",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "unsure"
+  }
+ },
+ {
+  "patent": "8554886",
+  "grant_year": 2013,
+  "class": "H04W",
+  "title": "Wireless communication terminal and communication system selection method",
+  "sentences": [
+   {
+    "text": "Therefore, a switching destination which is to have large power consumption and deterioration of throughput is hardly selected.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8487771",
+  "grant_year": 2013,
+  "class": "A61B",
+  "title": "Personal health management device",
+  "sentences": [
+   {
+    "text": "Typically, personal emergency response system (PERS) devices do not have the ability to report motion data, mostly due to the high current consumption of motion sensors, and also due to the wireless protocol.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "yes",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "8361661",
+  "grant_year": 2013,
+  "class": "H01M",
+  "title": "Rechargeable magnesium ion cell components and assembly",
+  "sentences": [
+   {
+    "text": "Such necessity makes production of commercially practical Mg batteries cost prohibitive due to the high cost of Pt and other noble metals.",
+    "claude": "yes",
+    "judge_v1": "no",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "yes"
+  }
+ },
+ {
+  "patent": "8423427",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Media delivery platform",
+  "sentences": [
+   {
+    "text": "A suitable algorithm for compression of the voice channel is the GSM RPE-LTP algorithm which essentially has a built-in down-sampling by a factor of 3 in which the allowed bandwidth is limited at 4000/3=1333 Hz.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   },
+   {
+    "text": "Therefore, it is not feasible to have a large number of sub-channels; otherwise the algorithm would be affected by significant inter-channel interference (ICI) due to loss of orthogonality between sub-channels.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8359598",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Energy efficient scheduling system and method",
+  "sentences": [
+   {
+    "text": "Similarly, at a datacenter20that is experiencing a hot day, cooling may be very expensive, and scheduling server40may execute application14at an alternative datacenter20where temperatures are more favorable for energy efficient execution of application14.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8545555",
+  "grant_year": 2013,
+  "class": "A61B",
+  "title": "Electronically controlled focusing ophthalmic device",
+  "sentences": [
+   {
+    "text": "As a matter of fact, if the user blinks its eyelids too often, and if the system is reversing the polarization each time the eyelid is found closed, there will be a high power consumption, resulting in a loss of autonomy of the battery.",
+    "claude": "yes",
+    "judge_v1": "yes",
+    "judge_v2": "yes",
+    "user": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "yes",
+   "user": "yes"
+  }
+ },
+ {
+  "patent": "8392910",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Stochastic method for program security using deferred linking",
+  "sentences": [
+   {
+    "text": "Step240, wherein random bytes are inserted between modules, has only a small memory implication, on the order of less than a one percent increase in the size of the final disk image, and also is essentially trivial in terms of complexity and time added to the installation process.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8451955",
+  "grant_year": 2013,
+  "class": "H04W",
+  "title": "Receiving apparatus, transmitting apparatus, reception method, and transmission method",
+  "sentences": [
+   {
+    "text": "These features make it possible to transmit data addressed to destination mobile stations at as low transmission rate per unit resource as possible, thus increasing the probability of successful data reception at the destination mobile stations.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   },
+   {
+    "text": "If it is not possible to allocate sufficient resources, the radio base station100identifies a mobile station having a low transmission rate in its provisional burst profile and indicating a high SINR (i.e., high radio link quality).",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   },
+   {
+    "text": "These features make it possible to transmit data addressed to destination mobile stations at as low transmission rate as possible, thus increasing the probability of successful data reception at the destination mobile stations.",
+    "claude": "no",
+    "judge_v1": "no",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8495082",
+  "grant_year": 2013,
+  "class": "G06F",
+  "title": "Stream data processing method cooperable with reference external data",
+  "sentences": [
+   {
+    "text": "Further, the row9091also shows that the SPC data is not indexed and the SPC data acquisition cost is high.",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "yes"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ },
+ {
+  "patent": "8403835",
+  "grant_year": 2013,
+  "class": "A61B",
+  "title": "Endoscope system and drive control method thereof",
+  "sentences": [
+   {
+    "text": "The special light source51is, for example, a blue LED or LD (laser diode), and emits light having a wavelength in a specific narrow bandwidth (hereinafter called special light).",
+    "claude": "no",
+    "judge_v1": "yes",
+    "judge_v2": "no"
+   }
+  ],
+  "publish": {
+   "claude": "no"
+  }
+ }
+]
