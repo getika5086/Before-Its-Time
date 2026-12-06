@@ -9,3 +9,4 @@ data/
 site/
 .claude/launch.json
 .DS_Store
+.vercel

@@ -294,7 +294,8 @@ def layout(title: str, body: str, depth: int, cfg: dict, current: str = "", desc
     up = "../" * depth
     nav = [("too-early.html", "Called it too early", "early"), ("explore.html", "Explore ideas", "explore"), ("gave-up.html", "Companies that gave up", "gaveup"), ("how.html", "How it works", "how"), ("how.html#build", "Before you build", "build")]
     nav = [n for n in nav if n[2] != "gaveup" or cfg.get("has_companies")]
-    links = "".join(f'<a class="nav" href="{up}{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for h, t, k in nav)
+    cur = ' aria-current="page"'
+    links = "".join(f'<a class="nav" href="{up}{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -926,6 +927,11 @@ def gave_up(co: dict, ideas: list[dict], meta: dict, cfg: dict) -> str:
         f'<div class="grid">{"".join(card(x) for x in sorted(items, key=lambda x: (["ready", "closer", "unknown"].index(x["readiness"]), not x["plain_title"]))[:3])}</div></div>'
         for name, items in owners)
     co_ideas = sum(len(v) for v in by_owner.values())
+    big_sec = f"""<section class="wrap" style="padding-top:40px;display:flex;flex-direction:column;gap:16px">
+<h2 class="sec">Big companies most likely to let go</h2>
+<p class="body">Among companies with at least 5,000 patents in those years.</p>
+<div class="box" style="display:flex;flex-direction:column;gap:14px">{big_bars}</div>
+</section>""" if big else ""
     body = f"""
 <section class="wrap" style="padding-top:48px;display:flex;flex-direction:column;gap:18px">
 <h1 class="serif title-h" style="margin:0;font-size:58px;line-height:1.05">Patents big companies gave up</h1>
@@ -948,11 +954,7 @@ def gave_up(co: dict, ideas: list[dict], meta: dict, cfg: dict) -> str:
 <thead><tr><th>#</th><th>Company</th><th class="n">Patents</th><th class="n">Let go</th><th class="n">Share</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 </section>
-{f"""<section class="wrap" style="padding-top:40px;display:flex;flex-direction:column;gap:16px">
-<h2 class="sec">Big companies most likely to let go</h2>
-<p class="body">Among companies with at least 5,000 patents in those years.</p>
-<div class="box" style="display:flex;flex-direction:column;gap:14px">{big_bars}</div>
-</section>""" if big else ""}
+{big_sec}
 <section class="wide" style="padding-top:56px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
 <h2 class="sec">Ideas on this site that companies let go</h2>

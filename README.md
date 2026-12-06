@@ -59,6 +59,10 @@ python3 -m http.server 8000 --directory site   # then open http://localhost:8000
 
 Every model step is cached, so re-running is fast. To add more grant years, download more `g_detail_desc_text_YYYY.tsv.zip` files and add `--desc` for each.
 
+## Deploying
+
+The site is hosted on Vercel, connected to this GitHub repo. Every push to `master` rebuilds it with the settings in `vercel.json`: Vercel runs `bit site` on the committed `dataset/` (plain Python, no packages to install) and publishes the `site/` folder. To change what the site shows, rebuild `dataset/` locally, commit it and push.
+
 ## Next
 
 - Read the remaining grant years (1990-2022) for the full build
